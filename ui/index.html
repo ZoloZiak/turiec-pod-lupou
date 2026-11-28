@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TatraSyn MVP – Register zmlúv CRZ &amp; Sústava SR (Z3 Audit)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <span class="title">TatraSyn MVP</span>
+      <span class="sep">/</span>
+      <span class="meta" id="hdr-db-meta">Načítavam lokálnu SQLite databázu...</span>
+    </div>
+    <div class="header-right">
+      <label class="sync-label" for="sync-days">CRZ dni:</label>
+      <select id="sync-days" class="select-sm">
+        <option value="2">2 dni</option>
+        <option value="3" selected>3 dni</option>
+        <option value="5">5 dní</option>
+      </select>
+      <button id="btn-sync" class="btn">Synchronizovať živé dáta (CRZ + SEPS/OKTE)</button>
+    </div>
+  </header>
+
+  <!-- HORNÝ PÁS: ŽIVÁ ENERGETICKÁ SÚSTAVA SR + SÚHRN CRZ -->
+  <section class="metrics-strip">
+    <div class="metric-group">
+      <div class="group-title">PRENOSOVÁ SÚSTAVA SR &amp; TRH OKTE (ENTSO-E LIVE) <span id="grid-ts" class="muted"></span></div>
+      <div class="stat-row">
+        <div class="stat-cell">
+          <span class="stat-k">Zaťaženie SR</span>
+          <span class="stat-v" id="g-load">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Jadro (EMO+EBO)</span>
+          <span class="stat-v" id="g-nuc">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Paroplyn</span>
+          <span class="stat-v" id="g-gas">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Voda (prietok+preč.)</span>
+          <span class="stat-v" id="g-hydro">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Cezhraničné saldo</span>
+          <span class="stat-v" id="g-cb">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">OKTE Spot</span>
+          <span class="stat-v" id="g-price">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Z3 N-1 (-470 MW blok)</span>
+          <span class="stat-v" id="g-n1">–</span>
+        </div>
+      </div>
+      <svg id="grid-chart" class="spark-svg" viewBox="0 0 760 66" preserveAspectRatio="none"></svg>
+      <div class="chart-legend">
+        <span><i class="swatch sw-load"></i>Zaťaženie (MW)</span>
+        <span><i class="swatch sw-nuc"></i>Jadro (MW)</span>
+        <span><i class="swatch sw-price"></i>Cena OKTE (EUR/MWh, pravá škála)</span>
+        <span id="g-gas-cost" class="muted right-push"></span>
+      </div>
+    </div>
+
+    <div class="metric-group crz-summary-group">
+      <div class="group-title">CENTRÁLNY REGISTER ZMLÚV (CRZ XML DUMP)</div>
+      <div class="stat-row">
+        <div class="stat-cell">
+          <span class="stat-k">Zmluvy v SQLite</span>
+          <span class="stat-v" id="c-count">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Očistený objem</span>
+          <span class="stat-v" id="c-clean">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Surový objem v XML</span>
+          <span class="stat-v muted-val" id="c-raw">–</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-k">Vyradený šum (preklepy)</span>
+          <span class="stat-v flag-err-txt" id="c-corrupt">–</span>
+        </div>
+      </div>
+      <div class="DataNote" id="c-days-note">Dni v DB: –</div>
+    </div>
+  </section>
+
+  <!-- OVLÁDACIA LIŠTA TABUĽKY -->
+  <section class="toolbar">
+    <div class="tabs">
+      <button class="tab active" data-view="contracts">Zmluvy a zákonné nálezy (CRZ)</button>
+      <button class="tab" data-view="suppliers">Koncentrácia dodávateľov (Top IČO)</button>
+    </div>
+    <div class="filters" id="contract-filters">
+      <select id="flag-select" class="select-md">
+        <option value="ANY_FLAGGED">Všetky so zistením (UNSAT / Varovanie)</option>
+        <option value="DECIMAL_TYPO_CORRUPTION">Chyba registra: Posunutá desatinná čiarka</option>
+        <option value="RETROACTIVE_OZ_47A">§ 47a OZ: Účinnosť pred zverejnením</option>
+        <option value="MISSING_EFFECTIVE_DATE">Chýba dátum účinnosti (0000-00-00)</option>
+        <option value="MISSING_SUPPLIER_ICO">Chýba IČO dodávateľa (&gt;= 50k €)</option>
+        <option value="HIGH_VAL_NO_UVO">Bez odkazu na ÚVO (&gt;= 150k €)</option>
+        <option value="AMENDMENT_OVER_15PCT">§ 18 ZVO: Navýšenie dodatkom &gt; 15 %</option>
+        <option value="DUPLICATE_SAME_AMOUNT">Duplicitná suma rovnakého páru IČO</option>
+        <option value="MULTI_CONTRACT_SPLIT">Viacnásobné zmluvy páru IČO (&gt;= 3 ks)</option>
+        <option value="ALL">Všetky zmluvy (zoradené podľa sumy)</option>
+      </select>
+      <input
+        type="search"
+        id="search-input"
+        class="input-search"
+        placeholder="Hľadať IČO, inštitúciu, dodávateľa, predmet alebo CRZ ID..."
+      />
+    </div>
+  </section>
+
+  <!-- HLAVNÁ DVOJSTĹPCOVÁ PRACOVNÁ PLOCHA -->
+  <main class="workspace">
+    <section class="table-pane">
+      <div id="view-contracts">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:88px">Zverejnené</th>
+              <th style="width:86px">CRZ ID</th>
+              <th>Objednávateľ (Štát / Verejný sektor)</th>
+              <th>Dodávateľ</th>
+              <th class="num" style="width:135px">Suma spolu (€)</th>
+              <th style="width:230px">Zistenia / Z3 Pravidlá</th>
+            </tr>
+          </thead>
+          <tbody id="contracts-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="view-suppliers" class="hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:110px">IČO dodávateľa</th>
+              <th>Názov dodávateľa</th>
+              <th class="num" style="width:110px">Počet zmlúv</th>
+              <th class="num" style="width:140px">Rôzni objednávatelia</th>
+              <th class="num" style="width:160px">Očistený súčet (€)</th>
+            </tr>
+          </thead>
+          <tbody id="suppliers-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRAVÝ INŠPEKTOR KONKRÉTNEJ ZMLUVY + Z3 SOLVER -->
+    <aside class="inspector-pane" id="inspector">
+      <div class="ins-empty" id="ins-placeholder">
+        Vyber zmluvu v tabuľke vľavo pre zobrazenie originálnych polí z CRZ XML, súvisiacich zmlúv rovnakého páru IČO a formálneho dôkazu zo Z3 solvera.
+      </div>
+      <div id="ins-content" class="hidden">
+        <div class="ins-header">
+          <div>
+            <span class="mono muted" id="d-id">CRZ #–</span>
+            <h3 id="d-predmet">–</h3>
+          </div>
+          <a id="d-crz-link" href="#" target="_blank" rel="noopener" class="ext-link">crz.gov.sk ↗</a>
+        </div>
+
+        <dl class="kv-grid">
+          <dt>Objednávateľ</dt>
+          <dd id="d-buyer">–</dd>
+          <dt>Dodávateľ</dt>
+          <dd id="d-supplier">–</dd>
+          <dt>Základná suma</dt>
+          <dd class="mono" id="d-suma-base">–</dd>
+          <dt>Suma spolu</dt>
+          <dd class="mono strong" id="d-suma-total">–</dd>
+          <dt>Podpis / Zverejnené</dt>
+          <dd class="mono" id="d-dates-pub">–</dd>
+          <dt>Dátum účinnosti</dt>
+          <dd class="mono" id="d-date-eff">–</dd>
+          <dt>Druh záznamu</dt>
+          <dd id="d-druh">–</dd>
+          <dt>Register ÚVO</dt>
+          <dd id="d-uvo">–</dd>
+        </dl>
+
+        <div class="z3-box">
+          <div class="z3-head">
+            <span>Z3 SMT FORMÁLNY AUDIT</span>
+            <span id="d-z3-badge" class="badge">–</span>
+          </div>
+          <ul id="d-z3-core" class="z3-core-list"></ul>
+          <button id="btn-toggle-smt" class="btn-link">Zobraziť / skryť SMT-LIB 2.0 formulu</button>
+          <pre id="d-smtlib" class="smt-pre hidden"></pre>
+        </div>
+
+        <div class="pair-box">
+          <div class="group-title">VŠETKY ZMLUVY TOHTO PÁRU IČO V DATABÁZE</div>
+          <div id="d-related" class="related-list"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
