@@ -1,5 +1,5 @@
 -- add_direction_column.sql
--- AUTO-GENEROVANE cez scripts/gen_direction_sql.js zo zdroja pravdy src/lib/income-ids.ts.
+-- AUTO-GENEROVANE cez scripts/pipelines/gen_direction_sql.js zo zdroja pravdy src/lib/income-ids.ts.
 -- NEUPRAVUJ RUCNE — uprav income-ids.ts a re-generuj, inak sa SQL a appka rozidu.
 -- DDL prava z app klienta NIE su dostupne -> SPUSTI RUCNE v Supabase SQL editore
 -- (Dashboard -> SQL Editor) alebo cez psql so service/db heslom.

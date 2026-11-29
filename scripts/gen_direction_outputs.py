@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 gen_direction_outputs.py — z .audit/income_verdicts.json vygeneruje:
-  1. database/add_direction_column.sql  (ALTER + UPDATE pre INCOME id-cka) — na rucne aplikovanie
+  1. database/migrations/add_direction_column.sql  (ALTER + UPDATE pre INCOME id-cka) — na rucne aplikovanie
   2. .audit/income_ids.json            (zoznam INCOME id-ciek pre UI filter fallback)
 
 DDL prava z klienta NIE su dostupne (overene: stlpec direction neexistuje, RPC exec_sql chyba).
@@ -12,7 +12,7 @@ import os, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERD = os.path.join(ROOT, ".audit", "income_verdicts.json")
-SQL_OUT = os.path.join(ROOT, "database", "add_direction_column.sql")
+SQL_OUT = os.path.join(ROOT, "database", "migrations", "add_direction_column.sql")
 IDS_OUT = os.path.join(ROOT, ".audit", "income_ids.json")
 
 with open(VERD, encoding="utf-8") as f:

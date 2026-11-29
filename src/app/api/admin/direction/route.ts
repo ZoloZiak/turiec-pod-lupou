@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 import { INCOME_TX_IDS } from '@/lib/income-ids';
 import { UNSURE_REVIEW } from '@/lib/unsure-ids';
@@ -7,7 +7,7 @@ import { requireAdmin } from '@/lib/admin-auth';
 export const dynamic = 'force-dynamic';
 
 const MIGRATION_MESSAGE =
-  "Stlpec 'direction' neexistuje — spustite database/add_direction_column.sql v Supabase SQL editore";
+  "Stlpec 'direction' neexistuje — spustite database/migrations/add_direction_column.sql v Supabase SQL editore";
 
 interface EntityRef {
   name: string;
@@ -35,9 +35,7 @@ function isMissingDirectionColumn(error: { message?: string } | null): boolean {
 }
 
 function getClient() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  return createClient(supabaseUrl, supabaseKey);
+  return getServiceClient();
 }
 
 export async function GET(request: Request) {

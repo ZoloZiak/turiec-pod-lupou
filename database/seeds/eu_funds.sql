@@ -1,4 +1,4 @@
--- AUTO-GENEROVANE z eu_funds (scripts/etl_eu_funds_from_tx.js). 20 realnych NFP dotacii.
+-- AUTO-GENEROVANE z eu_funds (scripts/pipelines/etl_eu_funds_from_tx.js). 20 realnych NFP dotacii.
 -- Zdroj: transactions (CRZ zmluvy o poskytnuti NFP), prijimatel = Martin/DPMM/TVS.
 -- Idempotentne: wipe + reinsert. Spustit v Supabase SQL Editor.
 

@@ -1,4 +1,4 @@
--- AUTO-GENEROVANE z city_council_votes (scripts/etl_council_votes.py). 1643 zaznamov.
+-- AUTO-GENEROVANE z city_council_votes (scripts/pipelines/etl_council_votes.py). 1643 zaznamov.
 -- Menovite hlasovania MsZ Martin (system H.E.R.), krizovo overene voci suctom v PDF.
 -- Zasadnutia 2026: 29.01, 19.02, 26.03. Zdroj: martin.sk. Idempotentne: wipe + reinsert.
 

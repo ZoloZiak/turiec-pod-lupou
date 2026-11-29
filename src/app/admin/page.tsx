@@ -688,7 +688,7 @@ export default function AdminPage() {
                         Perzistencia smeru transakcií zatiaľ nie je aktívna. Spustite jednorazovo SQL skript
                         v Supabase SQL editore (Dashboard &rarr; SQL Editor):
                       </p>
-                      <pre className="text-xs bg-amber-100 text-amber-900 p-3 rounded-lg border border-amber-200 overflow-x-auto">database/add_direction_column.sql</pre>
+                      <pre className="text-xs bg-amber-100 text-amber-900 p-3 rounded-lg border border-amber-200 overflow-x-auto">database/migrations/add_direction_column.sql</pre>
                       <button
                         onClick={fetchDirection}
                         className="mt-3 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-medium text-sm"
