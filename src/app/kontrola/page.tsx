@@ -6,32 +6,15 @@ import Link from "next/link";
 import { ShieldAlert, AlertTriangle, FileWarning, ShoppingCart, Building2, ExternalLink, Loader2, Search, Link2, Check } from "lucide-react";
 import orderStats from "@/data/order-stats.json";
 import SiteNav from "@/components/SiteNav";
+import { formatEur, toAbsoluteUrl } from '@/lib/format';
+import type { DataResponse } from '@/lib/transactions/types';
 
-type Entity = { name: string; ico: string };
-type Tx = {
-  id: string;
-  source_type: "CRZ_CONTRACT" | "WEB_INVOICE";
-  amount_eur: number;
-  subject: string;
-  date_published: string;
-  source_url?: string;
-  supplier?: Entity;
-  is_income?: boolean;
-  suspicious?: boolean;
-  superseded?: boolean;
-  rpvs_status?: string | null;
-};
-type ApiData = { success: boolean; transactions: Tx[] };
 
 interface BigOrder {
   cislo: string; supplier: string; ico: string | null; amount_eur: number;
   date: string; text: string; hasContract: boolean; suspicious: boolean;
 }
 const ORDER_FLAGS = (orderStats as unknown as { bigOrders: BigOrder[] }).bigOrders.filter(o => o.suspicious);
-
-const formatEur = (v: number) =>
-  new Intl.NumberFormat("sk-SK", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
-const crzUrl = (u?: string) => (u ? (u.startsWith("http") ? u : `https://${u}`) : null);
 
 type Tab = "vsetko" | "faktury" | "objednavky" | "rpvs";
 
@@ -51,7 +34,7 @@ function KontrolaContent() {
   const initTab = (["vsetko", "faktury", "objednavky", "rpvs"].includes(searchParams.get("tab") || "")
     ? searchParams.get("tab") : "vsetko") as Tab;
 
-  const [data, setData] = useState<ApiData | null>(null);
+  const [data, setData] = useState<DataResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<Tab>(initTab);
   const [query, setQuery] = useState(searchParams.get("q") || "");
@@ -195,7 +178,7 @@ function KontrolaContent() {
                             ) : <span className="font-bold text-body truncate">{t.supplier?.name}</span>}
                           </div>
                           <p className="text-sm text-muted line-clamp-2">{t.subject}</p>
-                          {crzUrl(t.source_url) && <a href={crzUrl(t.source_url)!} target="_blank" rel="noreferrer" className="text-xs text-amber-400 hover:underline mt-1 inline-flex items-center gap-1">Otvoriť faktúru <ExternalLink className="w-3 h-3" aria-hidden="true" /></a>}
+                          {toAbsoluteUrl(t.source_url) && <a href={toAbsoluteUrl(t.source_url)!} target="_blank" rel="noreferrer" className="text-xs text-amber-400 hover:underline mt-1 inline-flex items-center gap-1">Otvoriť faktúru <ExternalLink className="w-3 h-3" aria-hidden="true" /></a>}
                         </div>
                         <div className="text-right shrink-0"><p className="text-2xl font-black text-body">{formatEur(Number(t.amount_eur) || 0)}</p></div>
                       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { formatDateShort } from '@/lib/format';
 
 export type Chain = {
   root: string;
@@ -36,10 +37,6 @@ export function useInterrupted(): InterruptedData | null {
   return data;
 }
 
-export function fmt(iso: string): string {
-  const [y, m, d] = iso.split("-");
-  return `${parseInt(d, 10)}.${parseInt(m, 10)}.${y}`;
-}
 
 const OUTCOME_STYLE: Record<string, { label: string; cls: string }> = {
   "prerušené": { label: "prerušené", cls: "bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300" },
@@ -73,11 +70,11 @@ export function ChainsList({ chains }: { chains: Chain[] }) {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-xs mb-2">
-            <span className="rounded-md bg-elevated px-2 py-0.5 font-medium text-body">{fmt(c.root)}</span>
+            <span className="rounded-md bg-elevated px-2 py-0.5 font-medium text-body">{formatDateShort(c.root)}</span>
             {c.continuations.map((d) => (
               <span key={d} className="flex items-center gap-1.5">
                 <span className="text-muted">→</span>
-                <span className="rounded-md bg-elevated px-2 py-0.5 text-muted">{fmt(d)}</span>
+                <span className="rounded-md bg-elevated px-2 py-0.5 text-muted">{formatDateShort(d)}</span>
               </span>
             ))}
           </div>
@@ -120,7 +117,7 @@ export function WithdrawalsList({ items }: { items: Withdrawal[] }) {
         <li key={`${w.date}-${i}`} className="rounded-xl border border-line p-4">
           <div className="flex items-start justify-between gap-4 mb-1.5">
             <p className="text-sm font-semibold text-body">
-              {fmt(w.date)} — {w.who}
+              {formatDateShort(w.date)} — {w.who}
             </p>
             <span
               className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${

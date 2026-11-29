@@ -8,6 +8,7 @@ import { ShoppingCart, AlertTriangle, ExternalLink, Search, CheckCircle, Buildin
 import Link from "next/link";
 import orderStats from "@/data/order-stats.json";
 import ExportButtons from "@/components/ExportButtons";
+import { formatEur } from '@/lib/format';
 
 interface BigOrder {
   cislo: string; supplier: string; ico: string | null; amount_eur: number;
@@ -22,8 +23,6 @@ interface OrderStats {
 }
 
 const stats = orderStats as unknown as OrderStats;
-
-const formatEur = (a: number) => new Intl.NumberFormat("sk-SK", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(a);
 
 export default function ObjednavkyPage() {
   const [query, setQuery] = useState("");

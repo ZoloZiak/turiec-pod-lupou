@@ -1,4 +1,6 @@
 import { supabase } from './bootstrap';
+import { normNameLegal, parseAmountCell, parseSkDate } from './lib/parse';
+import { loadEntitiesByLegalName } from './lib/entities';
 import { chromium, Page } from 'playwright';
 import { correctIco } from '../lib/entity-ico-fixes';
 
@@ -43,17 +45,6 @@ const LIST_URL = 'https://egov.martin.sk/Default.aspx?NavigationState=779:0:';
 
 interface EgovRow { cislo: string; docId: string; supplierName: string; amount: number | null; date: string; }
 
-function parseAmount(raw: string): number | null {
-  const c = (raw || '').replace(/\u00a0/g, '').replace(/&nbsp;/g, '').replace(/€|EUR/gi, '').replace(/\s/g, '').replace(',', '.').trim();
-  if (!c) return null;
-  const n = parseFloat(c);
-  return Number.isFinite(n) ? n : null;
-}
-function parseDate(raw: string): string | null {
-  const m = (raw || '').trim().match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
-  if (!m) return null;
-  return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-}
 
 // Počkaj, kým zmizne ExtJS maska AJ ASP.NET AJAX UpdateProgress overlay (obe blokujú kliky).
 async function waitMaskGone(page: Page): Promise<void> {
@@ -85,8 +76,8 @@ async function readPage(page: Page): Promise<EgovRow[]> {
     cislo: r.cells[1] || '',
     docId: r.docId!,
     supplierName: r.cells[2] || '',
-    amount: parseAmount(r.cells[4] || ''),
-    date: parseDate(r.cells[6] || r.cells[7] || '') || '',
+    amount: parseAmountCell(r.cells[4] || ''),
+    date: parseSkDate(r.cells[6] || r.cells[7] || '') || '',
   }));
 }
 
@@ -240,10 +231,6 @@ async function phaseList(page: Page, buyerId: string) {
 }
 
 // Normalizácia mena firmy pre PRESNÉ párovanie (žiadne fuzzy — chybné IČO = chybné obvinenie).
-function normName(s: string): string {
-  return (s || '').toLowerCase().replace(/[.,]/g, '').replace(/\s+/g, ' ')
-    .replace(/\b(s r o|spol s r o|a s|akciová spoločnosť|n o|o z|k s|v o s)\b/g, '').trim();
-}
 function extractSupplierName(subject: string): string | null {
   const m = (subject || '').match(/—\s*(.+)$/);
   return m ? m[1].trim() : null;
@@ -275,15 +262,7 @@ async function phaseIco(page: Page) {
 
   // KROK A — spáruj podľa PRESNÉHO mena na existujúce entity s IČO (bez postbacku, rýchle).
   // Postback (autoritatívny detail) použijeme len pre tie, čo sa nedajú presne spárovať.
-  const nameToEntity = new Map<string, string>(); // normName -> entity id
-  for (let from = 0; ; from += 1000) {
-    const { data } = await supabase.from('entities').select('id, ico, name').not('ico', 'is', null).range(from, from + 999);
-    if (!data || !data.length) break;
-    for (const e of data) {
-      if (e.name && e.ico) { const n = normName(e.name); nameToEntity.set(n, e.id as string); }
-    }
-    if (data.length < 1000) break;
-  }
+  const nameToEntity = await loadEntitiesByLegalName(supabase, 'id'); // normNameLegal -> entity id
 
   const supCache = new Map<string, string>();
   let matched = 0, viaPostback = 0, noIco = 0, done = 0;
@@ -291,7 +270,7 @@ async function phaseIco(page: Page) {
 
   for (const t of todo) {
     const name = extractSupplierName(t.subject as string);
-    const key = name ? normName(name) : '';
+    const key = name ? normNameLegal(name) : '';
     if (key && nameToEntity.has(key)) {
       // presná zhoda mena → použijeme existujúce IČO (deterministické, žiadny odhad)
       if (APPLY) await supabase.from('transactions').update({ supplier_entity_id: nameToEntity.get(key)! }).eq('id', t.id);

@@ -29,7 +29,12 @@
  *   npm run krtko:egov:fill -- --apply     (zápis chýbajúcich)
  */
 import { supabase } from './bootstrap';
+import { normName, normNameLegal, parseEurExport, parseSkDate } from './lib/parse';
+import { loadEntitiesByLegalName } from './lib/entities';
 import { createHash } from 'crypto';
+
+/** „5.3.2026“ → „2026-03-05“, nenájdený dátum = prázdny reťazec. */
+const toIsoDate = (d: string) => parseSkDate(d) ?? '';
 
 const APPLY = process.argv.includes('--apply');
 const MM_BUYER_ICO = '00316792';
@@ -41,23 +46,7 @@ interface Fakt {
   'Celková_cena': string; 'Mena': string; 'Dátum_vystavenia': string; 'Dátum_zverejnenia': string;
 }
 
-function parseEur(s: string): number {
-  // Export formát: "   1 159 102,25" (medzery = tisíce, čiarka = desatinná).
-  const c = (s || '').replace(/\u00a0/g, '').replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
-  const n = parseFloat(c);
-  return Number.isFinite(n) ? n : 0;
-}
-function ymd(d: string): string {
-  const m = (d || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
-  return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
-}
-function normName(s: string): string {
-  return (s || '').toLowerCase().replace(/[.,]/g, '').replace(/\s+/g, ' ').trim();
-}
 // Legal-norm (odstráni právnu formu) — na PRESNÝ meno-match s entities (rovnaká logika ako scraper).
-function normNameLegal(s: string): string {
-  return normName(s).replace(/\b(s r o|spol s r o|a s|akciová spoločnosť|n o|o z|k s|v o s)\b/g, '').trim();
-}
 // Kompozitný kľúč (číslo|dátum|suma_cent|meno) — Číslo_faktúry nie je samo unikátne.
 function compositeKey(cislo: string, dateIso: string, cent: number, name: string): string {
   return [cislo.trim(), dateIso, cent, normName(name)].join('|');
@@ -106,17 +95,6 @@ async function loadDbKeys(): Promise<Set<string>> {
   return keys;
 }
 
-async function loadNameToIco(): Promise<Map<string, string>> {
-  const map = new Map<string, string>();
-  for (let from = 0; ; from += 1000) {
-    const { data } = await supabase.from('entities').select('id,ico,name').not('ico', 'is', null).range(from, from + 999);
-    if (!data || !data.length) break;
-    for (const e of data) if (e.name && e.ico) map.set(normNameLegal(e.name as string), e.id as string);
-    if (data.length < 1000) break;
-  }
-  return map;
-}
-
 function yearCounts(rows: { dateIso: string; amt: number }[]): void {
   const by: Record<string, { n: number; big: number; sum: number }> = {};
   for (const r of rows) {
@@ -141,7 +119,7 @@ async function main() {
   const dbKeys = await loadDbKeys();
   console.log(`  DB existujúcich unik kľúčov: ${dbKeys.size}`);
 
-  const nameToIco = await loadNameToIco();
+  const nameToEntityId = await loadEntitiesByLegalName(supabase, 'id');
 
   // Zabezpeč entity pre RPO-overené IČO (faktúry 2011 bez docId, kde meno-match zlyhá).
   // fragment mena → entity id. V DRY-RUN sa entity nevytvárajú (len ohlási).
@@ -162,13 +140,13 @@ async function main() {
   const missReport: { dateIso: string; amt: number }[] = [];
   let bigNoIco = 0, matchedIco = 0, rpoIco = 0;
   for (const r of exp) {
-    const dateIso = ymd(r['Dátum_vystavenia']);
-    const amt = parseEur(r['Celková_cena']);
+    const dateIso = toIsoDate(r['Dátum_vystavenia']);
+    const amt = parseEurExport(r['Celková_cena']);
     if (!dateIso || !amt) continue;               // bez dátumu/sumy nevkladáme (poctivé prázdno)
     const key = compositeKey(r['Číslo_faktúry'], dateIso, Math.round(amt * 100), r['Dodávateľ']);
     if (dbKeys.has(key)) continue;                // už máme (scrape alebo predošlý fill)
     const extId = extIdFromKey(key);
-    let icoEntity = nameToIco.get(normNameLegal(r['Dodávateľ'])) ?? null;
+    let icoEntity = nameToEntityId.get(normNameLegal(r['Dodávateľ'])) ?? null;
     if (icoEntity) {
       matchedIco++;
     } else {
@@ -221,7 +199,7 @@ async function main() {
   // VERIFIKÁCIA po zápise.
   const dbAfter = await loadDbKeys();
   const stillMissing = exp.filter(r => {
-    const dateIso = ymd(r['Dátum_vystavenia']); const amt = parseEur(r['Celková_cena']);
+    const dateIso = toIsoDate(r['Dátum_vystavenia']); const amt = parseEurExport(r['Celková_cena']);
     if (!dateIso || !amt) return false;
     return !dbAfter.has(compositeKey(r['Číslo_faktúry'], dateIso, Math.round(amt * 100), r['Dodávateľ']));
   });

@@ -3,16 +3,13 @@ import { NextResponse } from 'next/server';
 import { INCOME_TX_IDS } from '@/lib/income-ids';
 import { UNSURE_REVIEW } from '@/lib/unsure-ids';
 import { requireAdmin } from '@/lib/admin-auth';
+import { isMissingDirectionColumn, probeDirectionColumn } from '@/lib/transactions/repository';
+import type { EntityRef } from '@/lib/transactions/types';
 
 export const dynamic = 'force-dynamic';
 
 const MIGRATION_MESSAGE =
   "Stlpec 'direction' neexistuje — spustite database/migrations/add_direction_column.sql v Supabase SQL editore";
-
-interface EntityRef {
-  name: string;
-  ico: string;
-}
 
 interface DirectionRow {
   id: string;
@@ -27,16 +24,6 @@ interface DirectionRow {
   supplier: EntityRef | null;
 }
 
-// Detekcia, ci je chyba sposobena chybajucim stlpcom 'direction'.
-function isMissingDirectionColumn(error: { message?: string } | null): boolean {
-  if (!error) return false;
-  const msg = (error.message || '').toLowerCase();
-  return msg.includes('column') && msg.includes('direction');
-}
-
-function getClient() {
-  return getServiceClient();
-}
 
 export async function GET(request: Request) {
   try {
@@ -46,15 +33,10 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const filter = searchParams.get('filter') || 'unsure';
 
-    const supabase = getClient();
+    const supabase = getServiceClient();
 
     // Zistime, ci stlpec 'direction' existuje.
-    const { error: probeError } = await supabase
-      .from('transactions')
-      .select('direction')
-      .limit(1);
-
-    const hasDirectionColumn = !isMissingDirectionColumn(probeError);
+    const { exists: hasDirectionColumn, error: probeError } = await probeDirectionColumn(supabase);
     if (probeError && !hasDirectionColumn) {
       return NextResponse.json({ success: false, error: MIGRATION_MESSAGE, needsMigration: true });
     }
@@ -156,7 +138,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = getClient();
+    const supabase = getServiceClient();
 
     const { error: updateError } = await supabase
       .from('transactions')

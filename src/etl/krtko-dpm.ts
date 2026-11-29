@@ -1,4 +1,5 @@
 import { supabase } from './bootstrap';
+import { parseAmountCell, parseSkDate } from './lib/parse';
 import { correctIco } from '../lib/entity-ico-fixes';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -41,28 +42,8 @@ interface DpmRow {
 }
 
 /** Normalizuj sumu zo zdroja: "12 607,50 €" / NBSP / &nbsp; -> 12607.50 */
-function parseAmount(raw: string): number | null {
-  const cleaned = raw
-    .replace(/&nbsp;|&#160;/g, '')
-    .replace(/\u00a0/g, '')
-    .replace(/€|EUR/gi, '')
-    .replace(/\s/g, '')
-    .replace(',', '.')
-    .trim();
-  if (!cleaned) return null;
-  const n = parseFloat(cleaned);
-  return Number.isFinite(n) ? n : null;
-}
 
 /** DD.MM.YYYY -> YYYY-MM-DD (ISO). Vráti null pri nevalidnom dátume. */
-function parseDate(raw: string): string | null {
-  const m = raw.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-  if (!m) return null;
-  const [, d, mo, y] = m;
-  const dd = d.padStart(2, '0');
-  const mm = mo.padStart(2, '0');
-  return `${y}-${mm}-${dd}`;
-}
 
 /** Naparsuj tabuľkové riadky zo server-rendered HTML zoznamu. */
 function parseRows(html: string, kind: 'invoice' | 'order'): DpmRow[] {
@@ -73,8 +54,8 @@ function parseRows(html: string, kind: 'invoice' | 'order'): DpmRow[] {
   while ((m = rowRe.exec(html)) !== null) {
     const [, cislo, docId, supplierNameRaw, icoRaw, amountRaw, dateRaw] = m;
     const supplierName = supplierNameRaw.trim();
-    const isoDate = parseDate(dateRaw);
-    const amount = parseAmount(amountRaw);
+    const isoDate = parseSkDate(dateRaw, { strict: true });
+    const amount = parseAmountCell(amountRaw);
     let ico: string | null = icoRaw ? icoRaw.trim() : null;
     if (ico) ico = correctIco(ico) ?? ico;
     rows.push({

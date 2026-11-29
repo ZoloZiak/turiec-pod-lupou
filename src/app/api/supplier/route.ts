@@ -1,8 +1,7 @@
-import { getServiceClient } from '@/lib/supabase';
+import { fetchAllPages, getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
-import { isDuplicatePublication } from '@/lib/duplicate-ids';
 import { correctIco, wrongIcosFor } from '@/lib/entity-ico-fixes';
-import { computeAmendmentSupersessions } from '@/lib/contract-amendments';
+import { canonicalize } from '@/lib/transactions/canonical';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,12 +55,8 @@ export async function GET(request: Request) {
       return NextResponse.json({ success: false, error: 'Dodávateľ nenájdený' }, { status: 404 });
     }
 
-    // Get all transactions where they are the supplier.
-    // Supabase ticho seka .select() na default limit 1000 -> pri dodavatelovi s >1000
-    // zmluvami by boli totalAmount aj totalCount PODHODNOTENE. Paginujeme cez .range()
-    // (rovnaka oprava ako /api/data hero, T01). Pod 1000 zmluv = jeden request, spravanie
-    // nezmenene; nad 1000 dobehne spravny sucet.
-    const PAGE = 1000;
+    // Všetky transakcie, kde je dodávateľom niektorá entita z triedy ekvivalencie.
+    // Stránkujeme, inak by pri dodávateľovi s viac ako 1000 zmluvami bol súčet podhodnotený.
     interface TxRow {
       id: string;
       external_id: string | null;
@@ -72,39 +67,18 @@ export async function GET(request: Request) {
       source_url: string | null;
       buyer: unknown;
     }
-    const transactions: TxRow[] = [];
-    for (let from = 0; ; from += PAGE) {
-      const { data: page, error: txError } = await supabase
+    const transactions = await fetchAllPages<TxRow>((from, to) =>
+      supabase
         .from('transactions')
         .select('id, external_id, source_type, amount_eur, subject, date_published, source_url, buyer:buyer_entity_id(name, ico)')
         .in('supplier_entity_id', entityIds)
         .order('date_published', { ascending: false })
-        .range(from, from + PAGE - 1);
-
-      if (txError) throw txError;
-      if (!page || page.length === 0) break;
-      transactions.push(...(page as unknown as TxRow[]));
-      if (page.length < PAGE) break;
-    }
-
-    // Vylúč nekanonické (opakované) zverejnenia tej istej CRZ zmluvy (NFP zverejnené oboma
-    // stranami + re-scrape) — inak by profil dodávateľa (napr. MIRRI) mal nafúknutý súčet.
-    const dedupTransactions = transactions.filter(
-      (t) => !isDuplicatePublication(t.external_id)
+        .range(from, to) as unknown as PromiseLike<{ data: TxRow[] | null; error: unknown }>,
     );
 
-    // Kumulatívne dodatky: CRZ dáva do každého dodatku NOVÚ CELKOVÚ cenu diela → bez korekcie
-    // by profil dodávateľa (napr. BM-MONT: 5× dodatok k tej istej stavbe) mal mnohonásobne
-    // nafúknutý súčet. Superseded (staršie prepisy) sa nerátajú (viď contract-amendments.ts).
-    // Tu sú všetky tx toho istého dodávateľa, preto supplier.ico dodáme jednotne.
-    const { supersededIds } = computeAmendmentSupersessions(
-      dedupTransactions.map((t) => ({
-        id: t.id,
-        subject: t.subject,
-        amount_eur: t.amount_eur,
-        supplier: { ico },
-      }))
-    );
+    // Duplicitné zverejnenia preč (napr. MIRRI), kumulatívne dodatky označené (napr. BM-MONT:
+    // 5× dodatok k tej istej stavbe). Všetky transakcie patria jednému dodávateľovi.
+    const { rows: dedupTransactions, supersededIds } = canonicalize(transactions, () => ico);
 
     // Calculate stats — sumy z efektívnej sumy (superseded dodatky = 0).
     // totalAmount = LEN objem zmlúv (CRZ). Faktúry (WEB_INVOICE) sčítame zvlášť do totalInvoiced,
@@ -113,7 +87,7 @@ export async function GET(request: Request) {
     let totalInvoiced = 0;
     const yearlyVolume: Record<string, number> = {};
 
-    dedupTransactions?.forEach(t => {
+    dedupTransactions.forEach(t => {
       const amount = supersededIds.has(t.id) ? 0 : (Number(t.amount_eur) || 0);
       if (t.source_type === 'WEB_INVOICE') {
         totalInvoiced += amount;
@@ -141,7 +115,7 @@ export async function GET(request: Request) {
       stats: {
         totalAmount,
         totalInvoiced,
-        totalCount: dedupTransactions?.length || 0,
+        totalCount: dedupTransactions.length,
         chartData
       }
     });

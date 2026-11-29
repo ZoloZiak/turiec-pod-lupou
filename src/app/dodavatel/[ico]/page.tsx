@@ -8,6 +8,7 @@ import Link from "next/link";
 import { isRpvsExempt } from "@/lib/rpvs-exempt";
 import { isValidIco } from "@/lib/entity-ico-fixes";
 import orderStats from "@/data/order-stats.json";
+import { formatDateLong, formatEurCents } from '@/lib/format';
 
 interface SupplierOrder {
   cislo: string; supplier: string; ico: string | null; amount_eur: number;
@@ -85,14 +86,10 @@ export default function SupplierProfilePage() {
 
   const handleShare = () => {
     if (!data?.supplier) return;
-    const shareText = `🔎 Turiec pod Lupou: Dodávateľ ${data.supplier.name} zrealizoval pre verejný sektor v Turci zmluvy za ${formatEur(data.stats.totalAmount)} (${data.stats.totalCount} zákaziek). Pozri detail: ${window.location.href}`;
+    const shareText = `🔎 Turiec pod Lupou: Dodávateľ ${data.supplier.name} zrealizoval pre verejný sektor v Turci zmluvy za ${formatEurCents(data.stats.totalAmount)} (${data.stats.totalCount} zákaziek). Pozri detail: ${window.location.href}`;
     navigator.clipboard.writeText(shareText);
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);
-  };
-
-  const formatEur = (val: number) => {
-    return new Intl.NumberFormat("sk-SK", { style: "currency", currency: "EUR" }).format(val);
   };
 
   if (loading) {
@@ -136,8 +133,6 @@ export default function SupplierProfilePage() {
   const peakYear = stats.chartData.length
     ? stats.chartData.reduce((a, b) => (b.value > a.value ? b : a), stats.chartData[0])
     : null;
-  const fmtDate = (d: string | null) =>
-    d ? new Date(d).toLocaleDateString("sk-SK", { day: "numeric", month: "long", year: "numeric" }) : "—";
   const hasMilestones = firstDate !== null && stats.totalCount > 0;
 
   return (
@@ -203,7 +198,7 @@ export default function SupplierProfilePage() {
           
           <div className="bg-card p-6 rounded-2xl shadow-sm border border-line flex flex-col justify-center">
             <p className="text-sm font-medium text-muted uppercase tracking-wider mb-1">Celkové príjmy z mesta</p>
-            <p className="text-3xl font-bold text-body">{formatEur(stats.totalAmount)}</p>
+            <p className="text-3xl font-bold text-body">{formatEurCents(stats.totalAmount)}</p>
           </div>
 
           <div className="bg-card p-6 rounded-2xl shadow-sm border border-line flex flex-col justify-center">
@@ -221,9 +216,9 @@ export default function SupplierProfilePage() {
             ) : finstatData.zisk !== null ? (
               <>
                 <p className={`text-3xl font-bold relative z-10 ${finstatData.zisk < 0 ? 'text-red-600' : 'text-emerald-600'}`}>
-                  {formatEur(finstatData.zisk)}
+                  {formatEurCents(finstatData.zisk)}
                 </p>
-                {finstatData.trzby && <p className="text-xs text-muted mt-1 relative z-10">Tržby: {formatEur(finstatData.trzby)}</p>}
+                {finstatData.trzby && <p className="text-xs text-muted mt-1 relative z-10">Tržby: {formatEurCents(finstatData.trzby)}</p>}
               </>
             ) : (
               <p className="text-sm text-muted mt-2 relative z-10">Nedostupné (SZČO/Chránené)</p>
@@ -238,11 +233,11 @@ export default function SupplierProfilePage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="bg-card p-4 rounded-xl border border-line">
                 <p className="text-xs text-muted mb-1">Prvá zákazka</p>
-                <p className="text-base font-bold text-body">{fmtDate(firstDate)}</p>
+                <p className="text-base font-bold text-body">{formatDateLong(firstDate)}</p>
               </div>
               <div className="bg-card p-4 rounded-xl border border-line">
                 <p className="text-xs text-muted mb-1">Posledná zákazka</p>
-                <p className="text-base font-bold text-body">{fmtDate(lastDate)}</p>
+                <p className="text-base font-bold text-body">{formatDateLong(lastDate)}</p>
               </div>
               <div className="bg-card p-4 rounded-xl border border-line">
                 <p className="text-xs text-muted mb-1">Aktívny v rokoch</p>
@@ -250,7 +245,7 @@ export default function SupplierProfilePage() {
               </div>
               <div className="bg-card p-4 rounded-xl border border-line">
                 <p className="text-xs text-muted mb-1">Najsilnejší rok</p>
-                <p className="text-base font-bold text-body">{peakYear ? `${peakYear.year} · ${formatEur(peakYear.value)}` : "—"}</p>
+                <p className="text-base font-bold text-body">{peakYear ? `${peakYear.year} · ${formatEurCents(peakYear.value)}` : "—"}</p>
               </div>
             </div>
           </div>
@@ -267,7 +262,7 @@ export default function SupplierProfilePage() {
                   <XAxis dataKey="year" tick={{ fontSize: 12, fill: 'var(--muted)' }} axisLine={false} tickLine={false} />
                   <YAxis tickFormatter={(val) => `€${(val/1000).toFixed(0)}k`} tick={{ fontSize: 12, fill: 'var(--muted)' }} axisLine={false} tickLine={false} width={60} />
                   <Tooltip
-                    formatter={(val) => [formatEur(Number(Array.isArray(val) ? val[0] : val)), 'Suma']}
+                    formatter={(val) => [formatEurCents(Number(Array.isArray(val) ? val[0] : val)), 'Suma']}
                     allowEscapeViewBox={{ x: false, y: false }}
                     contentStyle={{ borderRadius: '12px', border: '1px solid var(--line)', background: 'var(--card)', color: 'var(--body)', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.25)' }}
                     labelStyle={{ color: 'var(--body)' }}
@@ -314,7 +309,7 @@ export default function SupplierProfilePage() {
                           </span>
                         )}
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium ${t.superseded ? 'bg-elevated text-muted line-through decoration-slate-500' : 'bg-red-100 text-red-800'}`}>
-                          {formatEur(t.amount_eur)}
+                          {formatEurCents(t.amount_eur)}
                         </span>
                       </td>
                       <td className="px-6 py-4">
@@ -350,7 +345,7 @@ export default function SupplierProfilePage() {
                   <p className="text-xs text-muted mb-3">Odberateľ: {t.buyer?.name}</p>
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium ${t.superseded ? 'bg-elevated text-muted line-through decoration-slate-500' : 'bg-red-100 text-red-800'}`}>
-                      {formatEur(t.amount_eur)}
+                      {formatEurCents(t.amount_eur)}
                     </span>
                     {t.superseded && (
                       <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-elevated text-slate-400 border border-line" title="Starší dodatok tej istej zmluvy — do súčtu sa ráta len posledný dodatok.">
@@ -394,7 +389,7 @@ export default function SupplierProfilePage() {
                 <ShoppingCart className="w-5 h-5 text-emerald-500" aria-hidden="true" /> Objednávky mesta
               </h3>
               <div className="text-sm text-muted">
-                {supplierOrders.length} veľkých objednávok · spolu {formatEur(ordersTotal)}
+                {supplierOrders.length} veľkých objednávok · spolu {formatEurCents(ordersTotal)}
               </div>
             </div>
             <div className="px-6 py-3 bg-surface/60 text-xs text-muted border-b border-line">
@@ -421,7 +416,7 @@ export default function SupplierProfilePage() {
                     <p className="text-sm text-body line-clamp-2" title={o.text}>{o.text || "—"}</p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-xl font-black text-body">{formatEur(o.amount_eur)}</p>
+                    <p className="text-xl font-black text-body">{formatEurCents(o.amount_eur)}</p>
                   </div>
                 </div>
               ))}

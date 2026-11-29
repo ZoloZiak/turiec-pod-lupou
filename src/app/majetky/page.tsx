@@ -5,6 +5,7 @@ import SiteNav from "@/components/SiteNav";
 import { Building2, Search, ArrowRight, TrendingUp, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { formatEur } from '@/lib/format';
 
 type AssetDeclaration = {
   id: string;
@@ -34,10 +35,6 @@ export default function MajetkyPage() {
     }
     fetchData();
   }, []);
-
-  const formatEur = (amount: number) => {
-    return new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(amount);
-  };
 
   return (
     <div className="min-h-screen bg-surface text-body font-sans pb-20">

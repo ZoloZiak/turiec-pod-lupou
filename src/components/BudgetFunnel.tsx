@@ -9,12 +9,11 @@ import {
   TOTAL_IN, TOTAL_OUT, BUDGET_YEAR, SOURCE, REGISTERS,
   type FlowNode,
 } from "@/data/budget-flow-2025";
+import { formatEur } from '@/lib/format';
 
 const ALL_NODES: FlowNode[] = [...INCOME, HUB, ...OUTFLOW];
 void _HUB;
 
-const eurFull = (v: number) =>
-  new Intl.NumberFormat("sk-SK", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
 const eurMil = (v: number) => `${(v / 1e6).toFixed(1).replace(".", ",")} mil. €`;
 
 // ── d3-sankey layout typy (po výpočte) ──────────────────────────────────────
@@ -143,14 +142,14 @@ export default function BudgetFunnel() {
           {activeNode ? (
             <p className="text-sm text-body leading-relaxed">
               <span className="font-bold" style={{ color: activeNode.color === "#e7ecf5" ? "#34d399" : activeNode.color }}>
-                {activeNode.label} — {eurFull(activeAmount)}
+                {activeNode.label} — {formatEur(activeAmount)}
               </span>
               <span className="text-muted"> · {activeNode.hint}</span>
             </p>
           ) : (
             <p className="text-sm text-muted leading-relaxed">
               Prejdi myšou po ktoromkoľvek pruhu. Mesto v roku {BUDGET_YEAR} prijalo{" "}
-              <b className="text-body">{eurFull(TOTAL_IN)}</b> a minulo <b className="text-body">{eurFull(TOTAL_OUT)}</b>;
+              <b className="text-body">{formatEur(TOTAL_IN)}</b> a minulo <b className="text-body">{formatEur(TOTAL_OUT)}</b>;
               rozdiel išiel do rezervy. Konkrétne doklady nájdeš v registroch nižšie.
             </p>
           )}
