@@ -1,4 +1,4 @@
-require('dotenv').config({ path: require('path').join(__dirname, '..', '.env.local') });
+require('dotenv').config({ path: require('path').join(__dirname, '..', '..', '.env.local') });
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 const { createClient } = require('@supabase/supabase-js');
 

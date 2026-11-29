@@ -10,7 +10,7 @@ const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.
 //   - winner_ico = "31562933" (hardcoded, v RPO ŠÚ SR NEEXISTUJE)
 //   - winner_name = "Vyextrahované z: <url>" (debug string, nie meno)
 //   - program_name = "Plán obnovy (Live Crawl)" (predstieral live zdroj)
-// Tie dáta boli odstránené z DB (scripts/clear_eu_funds.js).
+// Tie dáta boli odstránené z DB (scripts/maintenance/clear_eu_funds.js).
 //
 // Na transparentnostnom webe je fabrikát neprípustný. Kým NEBUDE
 // implementovaný SPOĽAHLIVÝ REÁLNY parser skutočného zdroja eurofondov

@@ -6,11 +6,11 @@ name: Council Procedural Refresh
 # DÔLEŽITÉ (poučenie z prvého behu): tento job NESŤAHUJE z martin.sk — martin.sk blokuje
 # GitHub datacentrové IP (urlopen timeout), čo pri prvom pokuse viedlo k spracovaniu 0
 # zápisníc a prepísaniu dobrých dát prázdnymi. Preto:
-#   - Zdroj = VERZIOVANÝ korpus scripts/zapisnice_txt/*.txt (extrahovaný text zápisníc).
+#   - Zdroj = VERZIOVANÝ korpus scripts/data/zapisnice_txt/*.txt (extrahovaný text zápisníc).
 #   - Skript beží v default (parse) režime: bez siete, bez PyMuPDF, deterministicky.
 #   - Má zabudovanú poistku (exit 1), ak by parse spadol pod minimum → žiadny prázdny commit.
 # Sťahovanie nových zápisníc z martin.sk sa robí LOKÁLNE z Macu
-# (`python3 scripts/build_council_procedural.py --download`), kde martin.sk odpovedá,
+# (`python3 scripts/pipelines/build_council_procedural.py --download`), kde martin.sk odpovedá,
 # a nový text sa commitne do korpusu. Tento workflow potom len prepočíta JSON.
 
 on:
@@ -38,7 +38,7 @@ jobs:
           python-version: '3.12'
 
       - name: Build procedural dataset (parse versioned corpus, no network)
-        run: python scripts/build_council_procedural.py
+        run: python scripts/pipelines/build_council_procedural.py
 
       - name: Commit and push if changed
         run: |

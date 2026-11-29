@@ -13,7 +13,7 @@ Pole "chains" (pokračovania zasadnutí z hlavičiek uznesení) je ručne kurát
 a tento skript ho LEN zachová — needetekuje ho spoľahlivo.
 
 ARCHITEKTÚRA (dve fázy, kvôli samoaktualizácii):
-  - KORPUS = scripts/zapisnice_txt/*.txt  (extrahovaný text zápisníc, VERZIOVANÝ v repe).
+  - KORPUS = scripts/data/zapisnice_txt/*.txt  (extrahovaný text zápisníc, VERZIOVANÝ v repe).
     Toto je stabilný zdroj. Parsovanie korpusu je deterministické, bez siete a bez PyMuPDF
     → beží v GitHub Actions cloude spoľahlivo (martin.sk blokuje datacentrové IP → timeout).
   - DOWNLOAD (iba lokálne z Macu, kde martin.sk odpovedá): stiahne nové PDF a doplní korpus.
@@ -24,14 +24,14 @@ ZÁSADA (web = transparentnosť, falošné/zmiznuté dáta = najhorší bug):
     (Práve toto zlyhalo pri prvom cloud behu: martin.sk timeoutol, 0 zápisníc, prepis prázdnom.)
 
 Použitie:
-  python3 scripts/build_council_procedural.py              # parse KORPUSU (cloud/CI, default)
-  /usr/bin/python3 scripts/build_council_procedural.py --download  # LOKÁLNE: stiahni PDF + obnov korpus, potom parse
+  python3 scripts/pipelines/build_council_procedural.py              # parse KORPUSU (cloud/CI, default)
+  /usr/bin/python3 scripts/pipelines/build_council_procedural.py --download  # LOKÁLNE: stiahni PDF + obnov korpus, potom parse
 Výstup: public/data/council-interrupted.json
 """
 import re, json, os, sys, time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TXT_DIR = os.path.join(ROOT, "scripts", "zapisnice_txt")        # verziovaný korpus (zdroj pravdy)
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TXT_DIR = os.path.join(ROOT, "scripts", "data", "zapisnice_txt")        # verziovaný korpus (zdroj pravdy)
 PDF_DIR = os.path.join(ROOT, "scripts", "_zapisnice_cache")     # lokálna PDF cache (gitignored)
 OUT = os.path.join(ROOT, "public", "data", "council-interrupted.json")
 

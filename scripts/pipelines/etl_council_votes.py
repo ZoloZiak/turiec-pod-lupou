@@ -7,8 +7,8 @@
 # = kódový reťazec) drží celú históriu (750+ hlasovaní) na ~220 KB namiesto ~10 MB.
 #
 # Použitie:
-#   python3 scripts/etl_council_votes.py            # dry-run: parse + report, nezapíše
-#   python3 scripts/etl_council_votes.py --write     # zapíše public/data/council-votes.json
+#   python3 scripts/pipelines/etl_council_votes.py            # dry-run: parse + report, nezapíše
+#   python3 scripts/pipelines/etl_council_votes.py --write     # zapíše public/data/council-votes.json
 #
 # POZNÁMKA O POKRYTÍ (poctivo): PyMuPDF (fitz) spoľahlivo dekóduje 33 z 39 zasadnutí
 # tohto obdobia. 6 starších/odlišných exportov (2023-02-13, 2023-11-20, 2024-01-05,
@@ -24,9 +24,9 @@ from parse_msz_votes import parse  # fitz-based, overený per-uznesenie parser
 
 ssl._create_default_https_context = ssl._create_unverified_context  # MITM proxy v sieti
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "public", "data", "council-votes.json")
-SEED = os.path.join(ROOT, "scripts", "council-votes.seed.json")
+SEED = os.path.join(ROOT, "scripts", "data", "council-votes.seed.json")
 CACHE = os.path.join(ROOT, "scripts", "_pdf_cache")
 
 CODE = {"ZA": "Z", "PROTI": "P", "ZDRŽAL SA": "D", "NEPRÍTOMNÝ": "N", "NEHLASOVAL": "H"}

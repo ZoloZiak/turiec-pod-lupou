@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # Obohati council-contested.json o PLNE nazvy (z H.E.R. PDF) + ELI5 opis typu bodu.
 # Opis je odvodeny LEN z nazvu (po ludsky co dany typ bodu znamena) - nic sa nevymysla.
-# Spustaj z korena projektu: /usr/bin/python3 scripts/zz_enrich_contested.py
-# Vyzaduje najprv: scripts/zz_extract_titles.py (vytvori scripts/_fulltitles.json)
+# Spustaj z korena projektu: /usr/bin/python3 scripts/enrich_contested_votes.py
+# Vyzaduje najprv: scripts/extract_vote_titles.py (vytvori scripts/_fulltitles.json)
 import json, re, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CON = os.path.join(HERE, "..", "src", "data", "council-contested.json")
+CON = os.path.join(HERE, "..", "..", "src", "data", "council-contested.json")
 FM  = os.path.join(HERE, "_fulltitles.json")
-VOTES = os.path.join(HERE, "..", "public", "data", "council-votes.json")
+VOTES = os.path.join(HERE, "..", "..", "public", "data", "council-votes.json")
 
 con = json.load(open(CON, encoding="utf-8"))
-# _fulltitles.json je gitignored (generuje ho zz_extract_titles.py z PDF stiahnutych
+# _fulltitles.json je gitignored (generuje ho extract_vote_titles.py z PDF stiahnutych
 # lokalne z Macu). Ak chyba, enrichment PLNYCH nazvov sa preskoci, existujuce "full"
 # ostanu; prahove polia (z council-votes.json, verziovany) sa doplnia vzdy.
 fm = json.load(open(FM, encoding="utf-8")) if os.path.exists(FM) else {}

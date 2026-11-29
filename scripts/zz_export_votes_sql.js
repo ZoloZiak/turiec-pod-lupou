@@ -14,7 +14,7 @@ async function run(){
     data = data.concat(chunk);
     if(chunk.length < 1000) break;
   }
-  let out = `-- AUTO-GENEROVANE z city_council_votes (scripts/etl_council_votes.py). ${data.length} zaznamov.\n`;
+  let out = `-- AUTO-GENEROVANE z city_council_votes (scripts/pipelines/etl_council_votes.py). ${data.length} zaznamov.\n`;
   out += `-- Menovite hlasovania MsZ Martin (system H.E.R.), krizovo overene voci suctom v PDF.\n`;
   out += `-- Zasadnutia 2026: 29.01, 19.02, 26.03. Zdroj: martin.sk. Idempotentne: wipe + reinsert.\n\n`;
   out += `DELETE FROM city_council_votes;\n\n`;

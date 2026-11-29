@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Extrahuje PLNE nazvy bodov z H.E.R. PDF (nazov zalomeny cez viac riadkov).
 # Vystup: mapa kluc -> full_title. Kluc = "DATUM|UZN" a zaroven "DATUM|hNO".
-# Spustaj z korena projektu: /usr/bin/python3 scripts/zz_extract_titles.py
+# Spustaj z korena projektu: /usr/bin/python3 scripts/extract_vote_titles.py
 import fitz, re, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))

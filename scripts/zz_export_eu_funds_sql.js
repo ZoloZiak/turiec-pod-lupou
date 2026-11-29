@@ -7,7 +7,7 @@ const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.
 const q = s => s==null ? 'NULL' : `'${String(s).replace(/'/g,"''")}'`;
 async function run(){
   const { data } = await supabase.from('eu_funds').select('*').order('amount_eur',{ascending:false});
-  let out = `-- AUTO-GENEROVANE z eu_funds (scripts/etl_eu_funds_from_tx.js). ${data.length} realnych NFP dotacii.\n`;
+  let out = `-- AUTO-GENEROVANE z eu_funds (scripts/pipelines/etl_eu_funds_from_tx.js). ${data.length} realnych NFP dotacii.\n`;
   out += `-- Zdroj: transactions (CRZ zmluvy o poskytnuti NFP), prijimatel = Martin/DPMM/TVS.\n`;
   out += `-- Idempotentne: wipe + reinsert. Spustit v Supabase SQL Editor.\n\n`;
   out += `DELETE FROM eu_funds;\n\nINSERT INTO eu_funds (project_name, amount_eur, program_name, year, winner_ico, winner_name) VALUES\n`;

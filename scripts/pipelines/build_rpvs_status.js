@@ -12,7 +12,7 @@
  * src/data/rpvs-status.json. /api/data ten stav pripojí k transakciám, filter je potom
  * deterministický a okamžitý. Obnova = spustiť skript znova (ideálne cron; RPVS sa nemení denne).
  *
- * Použitie:  node scripts/build_rpvs_status.js [baseUrl]
+ * Použitie:  node scripts/pipelines/build_rpvs_status.js [baseUrl]
  *   baseUrl = odkiaľ vziať dataset (default http://localhost:3000). Dá sa aj produkčné URL.
  *
  * Status hodnoty:
@@ -26,7 +26,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = process.argv[2] || 'http://localhost:3000';
-const OUT = path.join(__dirname, '..', 'src', 'data', 'rpvs-status.json');
+const OUT = path.join(__dirname, '..', '..', 'src', 'data', 'rpvs-status.json');
 const RPVS_TIMEOUT_MS = 15000;
 const MAX_RETRY = 4;
 

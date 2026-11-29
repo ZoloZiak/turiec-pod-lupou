@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // WATCH #290 data backfill — oprava date_published pre CRZ zmluvy so "stamp-dátumom behu".
-// Root cause (opravený v src/scripts/krtko-crz.ts commit a34fe6e): scraper default new Date()
+// Root cause (opravený v src/etl/krtko-crz.ts commit a34fe6e): scraper default new Date()
 // a regex na "Dátum zverejnenia" nematchol nový CRZ markup -> ~1362 z 2274 zmlúv dostalo dátum
 // behu (2026-08-03:864, 2026-08-02:267, 2026-10-05:231) namiesto reálneho zverejnenia.
 //
@@ -13,7 +13,7 @@
 //  - idempotentné: po oprave už date_published nie je v STAMP_DATES -> riadok sa znova nespracuje.
 //  - --limit N obmedzí počet (dávkovanie); --cursor N preskočí prvých N (ale set berieme zoradený
 //    deterministicky podľa external_id, takže dávky sú stabilné).
-// usage: node scripts/fix_watch290_crz_dates.js [--apply] [--limit N] [--cursor N]
+// usage: node scripts/maintenance/fix_watch290_crz_dates.js [--apply] [--limit N] [--cursor N]
 const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config({ path: '.env.local' });
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
