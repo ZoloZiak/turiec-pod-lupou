@@ -29,3 +29,27 @@ export function getReadClient(): SupabaseClient {
     ),
   );
 }
+
+/** Supabase `.select()` ticho vráti najviac 1000 riadkov, preto väčšie tabuľky čítame po stránkach. */
+export const PAGE_SIZE = 1000;
+
+type PageResult<T> = { data: T[] | null; error: unknown };
+
+/**
+ * Načíta všetky riadky dopytu stránkovaním cez `.range(from, to)`.
+ * `query(from, to)` musí vrátiť Supabase dopyt s rovnakým triedením pri každom volaní.
+ */
+export async function fetchAllPages<T>(
+  query: (from: number, to: number) => PromiseLike<PageResult<T>>,
+  pageSize = PAGE_SIZE,
+): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await query(from, from + pageSize - 1);
+    if (error) throw error;
+    const page = data || [];
+    rows.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return rows;
+}

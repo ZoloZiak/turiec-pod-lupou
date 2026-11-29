@@ -1,4 +1,4 @@
-import { getServiceClient } from '@/lib/supabase';
+import { fetchAllPages, getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
@@ -23,23 +23,10 @@ export async function GET(request: Request) {
     }
     const supabase = getServiceClient();
 
-    // PostgREST má server-side strop (db-max-rows, default 1000). Stránkujeme,
-    // aby veľké datasety (napr. 1600+ hlasovaní) neboli ticho odseknuté.
-    const PAGE = 1000;
-    let from = 0;
-    let all: unknown[] = [];
-    for (;;) {
-      const { data, error } = await supabase
-        .from(table)
-        .select('*')
-        .order(cfg.orderBy, { ascending: cfg.ascending })
-        .range(from, from + PAGE - 1);
-      if (error) throw error;
-      const chunk = data || [];
-      all = all.concat(chunk);
-      if (chunk.length < PAGE) break;
-      from += PAGE;
-    }
+    // PostgREST vráti najviac 1000 riadkov, preto stránkujeme (napr. 1600+ hlasovaní).
+    const all = await fetchAllPages((from, to) =>
+      supabase.from(table).select('*').order(cfg.orderBy, { ascending: cfg.ascending }).range(from, to),
+    );
 
     return NextResponse.json({ success: true, rows: all });
   } catch (error: unknown) {
