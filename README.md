@@ -37,6 +37,10 @@ Pri každom pushi a pull requeste beží v `ci.yml` kontrola `npm run lint` a pr
 - **Tichý posun dátumov v CRZ (`src/scripts/krtko-crz.ts`, `scripts/fix_watch290_crz_dates.js`):** keď `crz.gov.sk` presunul dátum zverejnenia za značku `<strong>` do samostatného elementu `<span>`, pôvodný regulárny výraz prestal zaberať a scraper zapisoval zmluvám dátum svojho behu. Postihlo to 1 362 z 2 274 zmlúv (približne 60 %) a skreslilo časové grafy. Parser dnes číta DOM cez Cheerio s textovou zálohou a hlasným varovaním; opravný skript spätne prepísal dátumy z `crz.gov.sk` len pri záznamoch, kde register vrátil platný údaj.
 - **Krížová kontrola čísel v rozpočte:** všetkých deväť uzlov hlavného prehľadu príjmov a výdavkov mesta (76,12 mil. € v záverečnom účte za rok 2025) je prepočítaných oproti oficiálnemu PDF záverečného účtu. Starší nepoužívaný komponent s pevne zadanými medzimestskými odhadmi bol z repozitára vymazaný, aby sa nemohol omylom dostať späť na web.
 
+## Rozšírenie `crz-z3/` (zatiaľ nenapojené)
+
+Priečinok [`crz-z3/`](crz-z3/README.md) je samostatný Python modul, ktorý má nahradiť HTML scraper `src/scripts/krtko-crz.ts`: sťahuje oficiálne denné XML exporty CRZ (`crz.gov.sk/export/YYYY-MM-DD.zip`) a nad zmluvami spúšťa deterministický Z3 audit (§ 47a OZ, § 18 ZVO, preklepy v sumách, chýbajúce IČO). Do produkčných úloh v `.github/workflows/` zatiaľ zapojený nie je a Next build ani lint sa ho nedotýkajú. História modulu je zachovaná (bývalé samostatné repo `turiec-pod-lupou-crz-z3`). Ten istý modul používa aj projekt `tatrasyn`.
+
 ## Lokálne spustenie
 
 Web je postavený na Next.js 16, Reacte 19, TypeScripte, Tailwind CSS 4, D3 Sankey/Recharts a Supabase. Samotné rozhranie a kontrola zostavenia nevyžadujú prístup do databázy; kľúče v `.env.local` (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) sú potrebné pre živé zberné skripty.

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Python modul CRZ XML + Z3 (vlastné UI v čistom JS, nie súčasť Next buildu).
+    "crz-z3/**",
   ]),
   // Jednorazové Node CLI nástroje (CommonJS) — nie súčasť Next app buildu.
   // require() je tu korektné (projekt nie je ESM), a lint pravidlá pre app kód
