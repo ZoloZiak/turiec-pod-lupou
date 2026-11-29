@@ -7,7 +7,7 @@ import { ShieldAlert, AlertTriangle, FileWarning, ShoppingCart, Building2, Exter
 import orderStats from "@/data/order-stats.json";
 import SiteNav from "@/components/SiteNav";
 import { formatEur, toAbsoluteUrl } from '@/lib/format';
-import type { DataResponse, Transaction as Tx } from '@/lib/transactions/types';
+import type { DataResponse } from '@/lib/transactions/types';
 
 
 interface BigOrder {
