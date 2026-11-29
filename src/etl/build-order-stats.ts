@@ -18,15 +18,10 @@
  *
  * Spustenie: npm run build:orders
  */
-import { createClient } from '@supabase/supabase-js';
-import * as dotenv from 'dotenv';
+import { supabase } from './bootstrap';
 import { resolve } from 'path';
 import { writeFileSync, existsSync, readFileSync } from 'fs';
 import supplierContracts from '../data/supplier-contracts.json';
-
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
 
 const EXPORT_URL = 'https://egov.martin.sk/Default.aspx?NavigationState=781:0::plac1931:_144104_5_8';
 const SOURCE_URL = 'https://egov.martin.sk/Default.aspx?NavigationState=781:0:';

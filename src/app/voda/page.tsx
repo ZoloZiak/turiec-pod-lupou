@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 import {
   ArrowLeft,
   Droplets,

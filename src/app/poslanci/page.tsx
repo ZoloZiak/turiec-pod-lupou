@@ -1,13 +1,13 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 import { Users, ThumbsUp, ThumbsDown, FileText, ExternalLink, MinusCircle, Search, Info } from "lucide-react";
 import Link from "next/link";
-import VerifiedBadge from "../components/VerifiedBadge";
+import VerifiedBadge from "@/components/VerifiedBadge";
 import { useState, useEffect, useMemo } from "react";
 import {
   CouncilData, Voting, decodeAll, voteClass, VOTE_ORDER,
-} from "../../lib/councilVotes";
+} from "@/lib/councilVotes";
 
 export default function PoslanciPage() {
   const [data, setData] = useState<CouncilData | null>(null);

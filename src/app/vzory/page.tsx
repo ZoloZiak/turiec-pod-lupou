@@ -1,15 +1,15 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
-import CouncilCircle from "../components/CouncilCircle";
-import { useInterrupted, ChainsList, QuorumList, WithdrawalsList } from "../components/ProceduralLists";
-import SilencingOpener from "../components/SilencingOpener";
-import TricksWatchlist from "../components/TricksWatchlist";
-import Disclosure from "../components/Disclosure";
+import SiteNav from "@/components/SiteNav";
+import CouncilCircle from "@/components/CouncilCircle";
+import { useInterrupted, ChainsList, QuorumList, WithdrawalsList } from "@/components/ProceduralLists";
+import SilencingOpener from "@/components/SilencingOpener";
+import TricksWatchlist from "@/components/TricksWatchlist";
+import Disclosure from "@/components/Disclosure";
 import Link from "next/link";
 import { useState, useEffect, useMemo } from "react";
 import { Network, CalendarCheck, Info, Trophy, BookOpen, ListChecks } from "lucide-react";
-import { CouncilData, analyze, Analysis } from "../../lib/councilVotes";
+import { CouncilData, analyze, Analysis } from "@/lib/councilVotes";
 
 function Bar({ pct, tone }: { pct: number; tone: "red" | "emerald" | "amber" }) {
   const bg = tone === "red" ? "bg-red-500" : tone === "emerald" ? "bg-emerald-500" : "bg-amber-400";

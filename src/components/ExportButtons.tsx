@@ -1,7 +1,7 @@
 "use client";
 
 import { Download } from "lucide-react";
-import { downloadCSV, downloadJSON } from "../../lib/exportData";
+import { downloadCSV, downloadJSON } from "@/lib/exportData";
 
 type Row = Record<string, string | number | boolean | null | undefined>;
 

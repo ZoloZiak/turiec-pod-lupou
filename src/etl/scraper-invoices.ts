@@ -1,19 +1,7 @@
-import { createClient } from '@supabase/supabase-js';
+import { supabase } from './bootstrap';
 import * as cheerio from 'cheerio';
-import * as dotenv from 'dotenv';
-import { resolve } from 'path';
 
 // --- INITIALIZATION ---
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-
-if (!supabaseUrl || !supabaseServiceKey) {
-  console.error("Chýbajú Supabase kľúče v .env.local!");
-  process.exit(1);
-}
-
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
 // --- INTERFACES ---
 interface InvoiceData {
@@ -46,7 +34,6 @@ async function scrapeInvoices(targetUrl: string, _buyerIco: string): Promise<Inv
   void cheerio;
   return [];
 }
-
 
 // --- MAIN DATA PIPELINE ---
 async function runInvoiceSanitizerPipeline() {

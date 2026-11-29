@@ -1,10 +1,6 @@
-import { createClient } from '@supabase/supabase-js';
-import * as dotenv from 'dotenv';
+import { supabase } from './bootstrap';
 import { resolve } from 'path';
 import { writeFileSync } from 'fs';
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
 
 // Precompute agregátov WEB_INVOICE faktúr (mesto Martin + DPM) do statického JSON.
 // Dôvod: pri ~158k faktúrach nie je únosné sčítavať ich v /api/data pri každom requeste

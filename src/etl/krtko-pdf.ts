@@ -1,19 +1,5 @@
-import { createClient } from '@supabase/supabase-js';
-import * as dotenv from 'dotenv';
-import { resolve } from 'path';
+import { supabase } from './bootstrap';
 import pdf from 'pdf-parse';
-
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-if (!supabaseUrl || !supabaseServiceKey) {
-  console.error("Chýbajú Supabase kľúče v .env.local!");
-  process.exit(1);
-}
-
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
 // BEZPEČNÝ NO-OP (2026-08-30, audit stráž — link-check WATCH).
 //

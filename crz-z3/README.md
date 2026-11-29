@@ -1,6 +1,6 @@
 # Turiec pod lupou – Rozšírenie: Celoplošný CRZ XML Ingestor & Z3 Zákonný Audítor
 
-Samostatný modul vyčlenený ako rozšírenie pre **[turiec-pod-lupou](../README.md)**, ktorý rieši dva praktické limity súčasného HTML scrapera [`src/scripts/krtko-crz.ts`](../src/scripts/krtko-crz.ts):
+Samostatný modul vyčlenený ako rozšírenie pre **[turiec-pod-lupou](../README.md)**, ktorý rieši dva praktické limity súčasného HTML scrapera [`src/etl/krtko-crz.ts`](../src/etl/krtko-crz.ts):
 
 1. **Koniec krehkého HTML scrapingu a `N+1` dopytov:** Namiesto parsovania HTML tabuliek cez regulárne výrazy a Cheerio (`$('strong')`, na ktorom vznikol bug `WATCH #290` s posunom dátumov pri 60 % zmlúv) sťahuje priamo oficiálne denné XML exporty `https://www.crz.gov.sk/export/YYYY-MM-DD.zip`. Jeden archív obsahuje kompletné zmluvy za celý deň vrátane presných polí `datum_zverejnene`, `datum_ucinnost`, `datum` podpisu, `ico1`, `ico`, `suma_zmluva`, `suma_spolu`, `druh` (zmluva vs. dodatok) a `uvo`.
 2. **Deterministický Z3 zákonný audit nad zmluvami (Turiec aj celé SR):**

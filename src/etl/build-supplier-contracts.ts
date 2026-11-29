@@ -20,18 +20,9 @@
  * Konzervatívny princíp: keď si nie sme istí, radšej dodávateľa VYČISTÍME (nedáme red-flag),
  * aby sme NIKDY nespôsobili falošné obvinenie. Riziko je nanajvýš prehliadnutý problém.
  */
-import { createClient } from '@supabase/supabase-js';
-import * as dotenv from 'dotenv';
+import { supabase } from './bootstrap';
 import { resolve } from 'path';
 import { writeFileSync } from 'fs';
-
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
 
 // CORA export zmlúv mesta (NavigationState=778) — redirect na OutputStreamHttpHandler (JSON).
 const ZMLUVY_EXPORT_URL =

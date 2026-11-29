@@ -4,8 +4,8 @@ import { useEffect, useState, useMemo, Suspense } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { ShieldAlert, AlertTriangle, FileWarning, ShoppingCart, Building2, ExternalLink, Loader2, Search, Link2, Check } from "lucide-react";
-import orderStats from "../../data/order-stats.json";
-import SiteNav from "../components/SiteNav";
+import orderStats from "@/data/order-stats.json";
+import SiteNav from "@/components/SiteNav";
 
 type Entity = { name: string; ico: string };
 type Tx = {

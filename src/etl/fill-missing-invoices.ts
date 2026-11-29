@@ -28,14 +28,8 @@
  *   npm run krtko:egov:fill                (dry-run — len reconciliácia + čo by doplnil)
  *   npm run krtko:egov:fill -- --apply     (zápis chýbajúcich)
  */
-import { createClient } from '@supabase/supabase-js';
-import * as dotenv from 'dotenv';
-import { resolve } from 'path';
+import { supabase } from './bootstrap';
 import { createHash } from 'crypto';
-
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
 
 const APPLY = process.argv.includes('--apply');
 const MM_BUYER_ICO = '00316792';

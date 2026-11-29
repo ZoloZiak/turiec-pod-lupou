@@ -7,7 +7,7 @@ import { ArrowLeft, Building2, TrendingUp, AlertTriangle, Search, Share2, Check,
 import Link from "next/link";
 import { isRpvsExempt } from "@/lib/rpvs-exempt";
 import { isValidIco } from "@/lib/entity-ico-fixes";
-import orderStats from "../../../data/order-stats.json";
+import orderStats from "@/data/order-stats.json";
 
 interface SupplierOrder {
   cislo: string; supplier: string; ico: string | null; amount_eur: number;

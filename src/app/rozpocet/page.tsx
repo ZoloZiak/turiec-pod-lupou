@@ -1,9 +1,9 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 import Link from "next/link";
 import { Wallet } from "lucide-react";
-import BudgetPrograms from "../components/BudgetPrograms";
+import BudgetPrograms from "@/components/BudgetPrograms";
 
 export default function RozpocetPage() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleNode, CircleEdge } from "../../lib/councilVotes";
+import { CircleNode, CircleEdge } from "@/lib/councilVotes";
 
 // Kruhový diagram táborov: poslanci po obvode (zoradení podľa zhody s jadrom),
 // spojnice medzi tými, čo na SPORNÝCH hlasovaniach hlasujú rovnako (≥80 %).

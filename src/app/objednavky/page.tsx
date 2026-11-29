@@ -1,13 +1,13 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 
 import { useState, useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { ShoppingCart, AlertTriangle, ExternalLink, Search, CheckCircle, Building } from "lucide-react";
 import Link from "next/link";
-import orderStats from "../../data/order-stats.json";
-import ExportButtons from "../components/ExportButtons";
+import orderStats from "@/data/order-stats.json";
+import ExportButtons from "@/components/ExportButtons";
 
 interface BigOrder {
   cislo: string; supplier: string; ico: string | null; amount_eur: number;

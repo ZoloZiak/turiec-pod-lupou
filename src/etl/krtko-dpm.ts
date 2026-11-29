@@ -1,6 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
-import * as dotenv from 'dotenv';
-import { resolve } from 'path';
+import { supabase } from './bootstrap';
 import { correctIco } from '../lib/entity-ico-fixes';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -24,17 +22,6 @@ import { correctIco } from '../lib/entity-ico-fixes';
 // Spustenie:  npm run krtko:dpm            (dry-run, nič nezapíše)
 //             npm run krtko:dpm -- --apply (zapíše do DB)
 // ─────────────────────────────────────────────────────────────────────────────
-
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-if (!supabaseUrl || !supabaseServiceKey) {
-  console.error('Chýbajú Supabase kľúče v .env.local!');
-  process.exit(1);
-}
-const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
 const APPLY = process.argv.includes('--apply');
 const DPM_BUYER_ICO = '53560922'; // Dopravný podnik mesta Martin, s.r.o.

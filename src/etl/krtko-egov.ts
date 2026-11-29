@@ -1,6 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
-import * as dotenv from 'dotenv';
-import { resolve } from 'path';
+import { supabase } from './bootstrap';
 import { chromium, Page } from 'playwright';
 import { correctIco } from '../lib/entity-ico-fixes';
 
@@ -32,10 +30,6 @@ import { correctIco } from '../lib/entity-ico-fixes';
 //   npm run krtko:egov -- --phase=list --apply --max-pages=50   (obmedz strany)
 //   npm run krtko:egov -- --phase=ico --apply      (dotiahni IČO pre red-flagy)
 // ─────────────────────────────────────────────────────────────────────────────
-
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-dotenv.config({ path: resolve(process.cwd(), '.env.local') });
-const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
 
 const APPLY = process.argv.includes('--apply');
 const phaseArg = process.argv.find(a => a.startsWith('--phase='));

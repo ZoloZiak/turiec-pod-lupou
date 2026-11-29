@@ -1,5 +1,5 @@
-import SiteNav from "./components/SiteNav";
-import BudgetFunnel from "./components/BudgetFunnel";
+import SiteNav from "@/components/SiteNav";
+import BudgetFunnel from "@/components/BudgetFunnel";
 
 export default function Home() {
   return (
