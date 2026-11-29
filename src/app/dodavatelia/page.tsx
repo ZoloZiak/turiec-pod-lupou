@@ -6,35 +6,16 @@ import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { Building2, Search, Trophy, Users, Coins, ArrowUpDown } from "lucide-react";
 import { isValidIco } from "@/lib/entity-ico-fixes";
+import { formatEur } from '@/lib/format';
+import { effectiveAmount as eff } from '@/lib/transactions/amount';
+import type { DataResponse } from '@/lib/transactions/types';
 
-// ── Typy (zhoda s /api/data) ─────────────────────────────────────────────
-type Entity = { name: string; ico: string };
-type Tx = {
-  id: string;
-  source_type: "CRZ_CONTRACT" | "WEB_INVOICE";
-  amount_eur: number;
-  subject: string;
-  date_published: string;
-  supplier?: Entity;
-  buyer?: Entity;
-  is_income?: boolean;
-  superseded?: boolean;
-};
-type ApiData = { success: boolean; transactions: Tx[] };
-
-const formatEur = (v: number) =>
-  new Intl.NumberFormat("sk-SK", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
-
-const num = (v: unknown) => Number(v) || 0;
-// Efektívna (rátaná) suma: superseded dodatky (staršie prepisy tej istej ceny) = 0,
-// aby sa tá istá zmluva nezapočítala viackrát (viď src/lib/contract-amendments.ts).
-const eff = (t: Tx) => (t.superseded ? 0 : num(t.amount_eur));
 
 type Supplier = { name: string; ico: string; total: number; count: number; firstYear: string; lastYear: string };
 type SortKey = "total" | "count" | "name";
 
 export default function DodavateliaPage() {
-  const [data, setData] = useState<ApiData | null>(null);
+  const [data, setData] = useState<DataResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("total");

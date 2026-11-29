@@ -2,6 +2,7 @@ import { getReadClient } from '@/lib/supabase';
 import Link from "next/link";
 import SiteNav from "@/components/SiteNav";
 import { CheckCircle, Clock, XCircle, FileText, ArrowLeft, Lightbulb, ExternalLink } from "lucide-react";
+import { formatEurCents } from '@/lib/format';
 
 export const revalidate = 0;
 
@@ -23,9 +24,6 @@ interface PromiseItem {
   related_transaction_ids?: string[];
 }
 
-function formatEur(amount: number) {
-  return new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR' }).format(amount);
-}
 
 export default async function SlubomerPage() {
   const supabase = getReadClient();
@@ -136,7 +134,7 @@ export default async function SlubomerPage() {
                             </span>
                             <div className="flex items-center gap-3">
                               <span className="font-bold text-body whitespace-nowrap bg-elevated px-2 py-1 rounded">
-                                {formatEur(tx.amount_eur ?? 0)}
+                                {formatEurCents(tx.amount_eur ?? 0)}
                               </span>
                               <a href={tx.source_url?.startsWith('http') ? tx.source_url : `https://${tx.source_url}`} target="_blank" rel="noreferrer" className="text-blue-600 hover:bg-blue-50 p-1.5 rounded-md transition-colors" aria-label="Otvoriť zdrojový dokument">
                                 <ExternalLink className="w-4 h-4" aria-hidden="true" />

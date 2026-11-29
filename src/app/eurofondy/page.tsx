@@ -6,6 +6,7 @@ import { Globe, Building, Calendar } from "lucide-react";
 import Link from "next/link";
 import VerifiedBadge from "@/components/VerifiedBadge";
 import { useState, useEffect } from "react";
+import { formatEur } from '@/lib/format';
 
 interface EuFund {
   id: string | number;
@@ -34,7 +35,6 @@ export default function EurofondyPage() {
     }
     fetchData();
   }, []);
-  const formatEur = (amount: number) => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(amount);
 
   return (
     <div className="min-h-screen bg-surface text-body pb-20">

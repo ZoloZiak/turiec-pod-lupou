@@ -7,6 +7,7 @@ import { FileText, Search, ExternalLink, Calendar, Filter, Loader2 } from "lucid
 import Link from "next/link";
 import contractStats from "@/data/city-contract-stats.json";
 import ExportButtons from "@/components/ExportButtons";
+import { formatEur } from '@/lib/format';
 
 interface Contract {
   cislo: string; rok: string; typ: string; druh: string;
@@ -21,8 +22,6 @@ interface Stats {
 
 const stats = contractStats as unknown as Stats;
 const PER_PAGE = 40;
-
-const formatEur = (a: number) => new Intl.NumberFormat("sk-SK", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(a);
 
 export default function ZmluvyPage() {
   const [all, setAll] = useState<Contract[] | null>(null);

@@ -5,6 +5,7 @@ import SiteNav from "@/components/SiteNav";
 import { Building2, TrendingDown, ArrowRight, Activity, ArrowRightLeft } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { formatEur } from '@/lib/format';
 
 interface CityCompany {
   id: string | number;
@@ -43,8 +44,6 @@ export default function PodnikyPage() {
     }
     fetchData();
   }, []);
-
-  const formatEur = (amount: number) => new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(amount);
 
   const compA = podniky.find(p => p.id === compAId);
   const compB = podniky.find(p => p.id === compBId);
