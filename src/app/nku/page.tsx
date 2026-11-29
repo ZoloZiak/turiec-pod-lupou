@@ -1,10 +1,10 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 
 import { ShieldAlert, ArrowRight, AlertTriangle, FileSearch } from "lucide-react";
 import Link from "next/link";
-import VerifiedBadge from "../components/VerifiedBadge";
+import VerifiedBadge from "@/components/VerifiedBadge";
 import { useState, useEffect } from "react";
 
 interface NkuReport {

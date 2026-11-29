@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin-auth';
 
@@ -12,10 +12,7 @@ export async function POST(request: Request) {
     if (!sourceEntityId || !targetIco || !targetName) {
       return NextResponse.json({ success: false, error: 'Chýba sourceEntityId, targetIco alebo targetName' }, { status: 400 });
     }
-
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = getServiceClient();
 
     // 1. Vytvoriť alebo nájsť reálnu entitu s daným IČO
     const { data: realEntity, error: upsertError } = await supabase

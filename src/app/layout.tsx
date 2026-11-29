@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import ThemeToggle from "./components/ThemeToggle";
-import ChartTooltipDismiss from "./components/ChartTooltipDismiss";
+import ThemeToggle from "@/components/ThemeToggle";
+import ChartTooltipDismiss from "@/components/ChartTooltipDismiss";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

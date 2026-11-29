@@ -1,6 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
+import { getReadClient } from '@/lib/supabase';
 import Link from "next/link";
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 import { CheckCircle, Clock, XCircle, FileText, ArrowLeft, Lightbulb, ExternalLink } from "lucide-react";
 
 export const revalidate = 0;
@@ -28,10 +28,7 @@ function formatEur(amount: number) {
 }
 
 export default async function SlubomerPage() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  // Server Component môže bezpečne použiť Service Role Key na obídenie RLS, inak fallbackne na anon key
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-  const supabase = createClient(supabaseUrl, supabaseKey);
+  const supabase = getReadClient();
   
   // 1. Získať všetky sľuby z databázy
   const { data: promises, error } = await supabase

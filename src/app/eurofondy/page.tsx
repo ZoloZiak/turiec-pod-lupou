@@ -1,10 +1,10 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 
 import { Globe, Building, Calendar } from "lucide-react";
 import Link from "next/link";
-import VerifiedBadge from "../components/VerifiedBadge";
+import VerifiedBadge from "@/components/VerifiedBadge";
 import { useState, useEffect } from "react";
 
 interface EuFund {

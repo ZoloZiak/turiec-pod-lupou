@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { getServiceClient } from '@/lib/supabase';
 import { requireAdmin } from "@/lib/admin-auth";
 
 export async function GET(request: Request) {
   const denied = requireAdmin(request);
   if (denied) return denied;
 
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+  const supabase = getServiceClient();
   const { data, error } = await supabase
     .from('promises')
     .select('*')
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   const json = await request.json();
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+  const supabase = getServiceClient();
   
   const { action, promise } = json;
   

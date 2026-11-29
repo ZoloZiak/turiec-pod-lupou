@@ -1,12 +1,12 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 
 import { useState, useMemo, useEffect } from "react";
 import { FileText, Search, ExternalLink, Calendar, Filter, Loader2 } from "lucide-react";
 import Link from "next/link";
-import contractStats from "../../data/city-contract-stats.json";
-import ExportButtons from "../components/ExportButtons";
+import contractStats from "@/data/city-contract-stats.json";
+import ExportButtons from "@/components/ExportButtons";
 
 interface Contract {
   cislo: string; rok: string; typ: string; druh: string;

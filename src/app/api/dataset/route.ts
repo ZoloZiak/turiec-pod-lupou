@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
@@ -21,10 +21,7 @@ export async function GET(request: Request) {
     if (!cfg) {
       return NextResponse.json({ success: false, error: `Neznámy dataset: ${table}` }, { status: 400 });
     }
-
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = getServiceClient();
 
     // PostgREST má server-side strop (db-max-rows, default 1000). Stránkujeme,
     // aby veľké datasety (napr. 1600+ hlasovaní) neboli ticho odseknuté.

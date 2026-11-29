@@ -45,13 +45,13 @@ next-env.d.ts
 
 # python diag/temp v scripts (jednorazove, necommitovat)
 __pycache__/
-scripts/_*.js
-scripts/_*.py
-scripts/_*.pdf
-scripts/_*.json
-# temp probe skripty (prefix _) kdekolvek v scripts/ aj src/scripts/
-scripts/_*
-src/scripts/_*
+scripts/**/_*.js
+scripts/**/_*.py
+scripts/**/_*.pdf
+scripts/**/_*.json
+# temp probe skripty (prefix _) kdekolvek v scripts/ aj src/etl/
+scripts/**/_*
+src/etl/_*
 # lokalna PDF cache ETL (necommitovat, 80+ MB stiahnutych H.E.R. PDF)
 scripts/_pdf_cache/
 # theme backupy (jednorazove)

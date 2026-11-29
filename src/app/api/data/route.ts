@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 import { INCOME_TX_IDS } from '@/lib/income-ids';
 import { isDuplicatePublication } from '@/lib/duplicate-ids';
@@ -10,7 +10,7 @@ import supplierContracts from '@/data/supplier-contracts.json';
 
 export const dynamic = 'force-dynamic';
 
-// Precomputed RPVS stav (skript scripts/build_rpvs_status.js). Mapa IČO -> stav zápisu
+// Precomputed RPVS stav (skript scripts/pipelines/build_rpvs_status.js). Mapa IČO -> stav zápisu
 // v Registri partnerov verejného sektora: 'registered' | 'not_registered' | 'exempt' | 'unknown'.
 // Používame ho na deterministický audit "zákazky nad 100k bez RPVS" — živý fetch z registra
 // bol pri záťaži nespoľahlivý (timeouty), precompute je stabilný a okamžitý.
@@ -48,10 +48,7 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const filterIco = searchParams.get('ico');
-
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = getServiceClient();
 
     // Detekcia stlpca 'direction' (raz na zaciatku requestu). Ak existuje,
     // preferujeme rucne admin rozhodnutia z DB pred statickym INCOME_TX_IDS.

@@ -31,7 +31,7 @@ jobs:
           node-version: '22'
 
       - name: Refresh RPVS status (z produkčného /api/data)
-        run: node scripts/build_rpvs_status.js https://turiec-pod-lupou.vercel.app
+        run: node scripts/pipelines/build_rpvs_status.js https://turiec-pod-lupou.vercel.app
 
       - name: Commit and push if changed
         run: |

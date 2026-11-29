@@ -1,6 +1,6 @@
 "use client";
 
-import SiteNav from "../components/SiteNav";
+import SiteNav from "@/components/SiteNav";
 
 import { Building2, Search, ArrowRight, TrendingUp, AlertTriangle } from "lucide-react";
 import Link from "next/link";

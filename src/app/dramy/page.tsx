@@ -1,8 +1,8 @@
-import SiteNav from "../components/SiteNav";
-import CouncilDrama, { Drama } from "../components/CouncilDrama";
-import ContestedVotes, { Contested } from "../components/ContestedVotes";
-import dramas from "../../data/council-dramas.json";
-import contested from "../../data/council-contested.json";
+import SiteNav from "@/components/SiteNav";
+import CouncilDrama, { Drama } from "@/components/CouncilDrama";
+import ContestedVotes, { Contested } from "@/components/ContestedVotes";
+import dramas from "@/data/council-dramas.json";
+import contested from "@/data/council-contested.json";
 import { AlertTriangle, Vote } from "lucide-react";
 import Link from "next/link";
 
