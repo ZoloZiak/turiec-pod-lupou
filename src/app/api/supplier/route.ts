@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 import { isDuplicatePublication } from '@/lib/duplicate-ids';
 import { correctIco, wrongIcosFor } from '@/lib/entity-ico-fixes';
@@ -17,10 +17,7 @@ export async function GET(request: Request) {
     // Ak sa dostane žiadosť na známy chybný IČO (napr. starý odkaz / orphan, ktorý Krtko
     // znova založil pred nočným merge), presmerujeme na reálne IČO (viď entity-ico-fixes.ts).
     const ico = correctIco(rawIco) as string;
-
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = getServiceClient();
 
     // Trieda ekvivalencie entít: kanonická entita (správne IČO) + prípadné ORPHAN entity,
     // ktoré Krtko cez noc znova založí s chybným IČO (napr. Nolčovo 00216822 → 00316822,

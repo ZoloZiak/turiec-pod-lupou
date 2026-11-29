@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { getServiceClient } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/admin-auth';
 
@@ -8,10 +8,7 @@ export async function GET(request: Request) {
   try {
     const denied = requireAdmin(request);
     if (denied) return denied;
-
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = getServiceClient();
 
     // Fetch all entities
     const { data: entities, error: entitiesError } = await supabase
