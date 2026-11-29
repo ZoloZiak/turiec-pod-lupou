@@ -26,6 +26,7 @@
  */
 import { resolve } from 'path';
 import { writeFileSync, existsSync, readFileSync, mkdirSync } from 'fs';
+import { parseEurExport } from './lib/parse';
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
@@ -39,11 +40,6 @@ interface Raw {
   'Dátum_podpisu'?: string; 'Dátum_zverejnenia'?: string;
 }
 
-function parseEur(s: string): number {
-  const c = (s || '').replace(/\u00a0/g, '').replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
-  const n = parseFloat(c);
-  return Number.isFinite(n) ? n : 0;
-}
 function isGrave(r: Raw): boolean {
   return /hrobov/i.test(`${r['Druh'] || ''} ${r['Predmet'] || ''} ${r['Typ'] || ''}`);
 }
@@ -112,7 +108,7 @@ async function main() {
   console.log(`  Vynechané hrobové miesta (osobné údaje): ${graves}`);
 
   const contracts = kept.map(r => {
-    const amount = parseEur(r['Cena_celkom'] || '');
+    const amount = parseEurExport(r['Cena_celkom'] || '');
     return {
       cislo: (r['Centrálne_číslo_zmluvy'] || '').trim(),
       rok: (r['Rok'] || '').trim(),

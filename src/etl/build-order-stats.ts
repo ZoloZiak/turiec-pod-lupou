@@ -19,9 +19,14 @@
  * Spustenie: npm run build:orders
  */
 import { supabase } from './bootstrap';
+import { normNameLegal, parseEurExport, parseSkDate } from './lib/parse';
+import { loadEntitiesByLegalName } from './lib/entities';
 import { resolve } from 'path';
 import { writeFileSync, existsSync, readFileSync } from 'fs';
 import supplierContracts from '../data/supplier-contracts.json';
+
+/** „5.3.2026“ → „2026-03-05“, nenájdený dátum = prázdny reťazec. */
+const toIsoDate = (d: string) => parseSkDate(d) ?? '';
 
 const EXPORT_URL = 'https://egov.martin.sk/Default.aspx?NavigationState=781:0::plac1931:_144104_5_8';
 const SOURCE_URL = 'https://egov.martin.sk/Default.aspx?NavigationState=781:0:';
@@ -37,33 +42,6 @@ const INTERNAL_SUPPLIER = /mesto martin|dopravný podnik|brantner|stefe|turvod|v
 interface Obj {
   'Číslo_objednávky': string; 'Dodávateľ': string; 'Text_objednávky': string;
   'Objednávka_spolu': string; 'Mena': string; 'Dátum_vystavenia': string; 'Dátum_zverejnenia': string;
-}
-
-function parseEur(s: string): number {
-  const c = (s || '').replace(/\u00a0/g, '').replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
-  const n = parseFloat(c);
-  return Number.isFinite(n) ? n : 0;
-}
-function ymd(d: string): string {
-  const m = (d || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
-  return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
-}
-function normName(s: string): string {
-  return (s || '').toLowerCase().replace(/[.,]/g, '').replace(/\s+/g, ' ').trim();
-}
-function normNameLegal(s: string): string {
-  return normName(s).replace(/\b(s r o|spol s r o|a s|akciová spoločnosť|n o|o z|k s|v o s)\b/g, '').trim();
-}
-
-async function loadNameToIco(): Promise<Map<string, string>> {
-  const map = new Map<string, string>();
-  for (let from = 0; ; from += 1000) {
-    const { data } = await supabase.from('entities').select('ico,name').not('ico', 'is', null).range(from, from + 999);
-    if (!data || !data.length) break;
-    for (const e of data) if (e.name && e.ico) map.set(normNameLegal(e.name as string), e.ico as string);
-    if (data.length < 1000) break;
-  }
-  return map;
 }
 
 async function main() {
@@ -92,7 +70,7 @@ async function main() {
   if (!exp) { console.error(`Export sa nepodarilo získať. Stiahni ručne: curl -sL "${EXPORT_URL}" -o ${localPath}`); process.exit(1); }
   console.log(`  Export: ${exp.length} objednávok`);
 
-  const nameToIco = await loadNameToIco();
+  const nameToIco = await loadEntitiesByLegalName(supabase, 'ico');
   const contractIco = new Set<string>((supplierContracts as { icoWithContract: string[] }).icoWithContract);
 
   const byYear: Record<string, { count: number; sum: number }> = {};
@@ -103,8 +81,8 @@ async function main() {
   }[] = [];
 
   for (const r of exp) {
-    const dateIso = ymd(r['Dátum_vystavenia']);
-    const amt = parseEur(r['Objednávka_spolu']);
+    const dateIso = toIsoDate(r['Dátum_vystavenia']);
+    const amt = parseEurExport(r['Objednávka_spolu']);
     if (!dateIso || !amt) continue;
     const y = dateIso.slice(0, 4) || 'unknown';
     (byYear[y] ??= { count: 0, sum: 0 }).count++;
