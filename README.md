@@ -41,6 +41,41 @@ Pri každom pushi a pull requeste beží v `ci.yml` kontrola `npm run lint` a pr
 
 Priečinok [`crz-z3/`](crz-z3/README.md) je samostatný Python modul, ktorý má nahradiť HTML scraper `src/etl/krtko-crz.ts`: sťahuje oficiálne denné XML exporty CRZ (`crz.gov.sk/export/YYYY-MM-DD.zip`) a nad zmluvami spúšťa deterministický Z3 audit (§ 47a OZ, § 18 ZVO, preklepy v sumách, chýbajúce IČO). Do produkčných úloh v `.github/workflows/` zatiaľ zapojený nie je a Next build ani lint sa ho nedotýkajú. História modulu je zachovaná (bývalé samostatné repo `turiec-pod-lupou-crz-z3`). Ten istý modul používa aj projekt `tatrasyn`.
 
+## Štruktúra repozitára
+
+```
+turiec-pod-lupou/
+├── src/
+│   ├── app/              # Next.js App Router: stránky (/zmluvy, /rozpocet, …) a API routy (app/api/*)
+│   ├── components/       # zdieľané React komponenty (SiteNav, grafy, odznaky, exporty)
+│   ├── lib/              # doménová logika bez UI: supabase.ts (jediný DB klient), korekcie IČO,
+│   │                     #   dodatky zmlúv, duplicity, hlasovania, Telegram upozornenia, admin auth
+│   ├── data/             # predpočítané JSON/TS dáta, ktoré stránky importujú pri builde
+│   └── etl/              # zberné skripty v TypeScripte (tsx): krtko-* scrapery a build-* štatistiky
+│       └── bootstrap.ts  #   spoločný štart: .env.local, TLS, service-role klient
+├── scripts/
+│   ├── pipelines/        # Node/Python skripty, ktoré bežia v GitHub Actions alebo cez npm run
+│   ├── maintenance/      # ručné nástroje nad DB (deduplikácia, prepojenie sľubov, spätné opravy)
+│   ├── data/             # verziované vstupy: korpus zápisníc MsZ (zapisnice_txt/), seed hlasovaní
+│   └── archive/          # ~230 jednorazových sond a opráv z auditov (len záznam, nespúšťať)
+├── database/
+│   ├── schema/           # tabuľky v poradí spúšťania (00_base … 04_zdykty_hub)
+│   ├── migrations/       # dodatočné zmeny schémy (add_direction_column.sql je generovaný)
+│   ├── seeds/            # generované naplnenia tabuliek (eurofondy, hlasovania, sľuby)
+│   └── maintenance/      # jednorazové SQL (vyčistenie testovacích dát)
+├── public/data/          # veľké JSON datasety načítavané klientom za behu
+├── crz-z3/               # samostatný Python modul: CRZ XML ingest + Z3 audit (zatiaľ nenapojený)
+├── docs/                 # ROADMAP.md; docs/history/ = pôvodné návrhy a zápisy
+└── .github/workflows/    # CI (lint + build) a plánované zbery dát
+```
+
+Pravidlá, ktoré štruktúru držia pokope:
+
+- **Stránky nečítajú DB priamo cez `createClient`.** Supabase klient sa vytvára len v `src/lib/supabase.ts` (`getServiceClient`, `getReadClient`). ETL skripty ho dostanú z `src/etl/bootstrap.ts`.
+- **Importy v `src/` idú cez alias `@/`** (`@/lib/…`, `@/components/…`, `@/data/…`), nie cez `../../`.
+- **Jednorazové sondy a opravy sa necommitujú.** Pomenuj ich s prefixom `_` (napr. `scripts/_probe.js`), `.gitignore` ich vynechá. Do `scripts/maintenance/` patrí len nástroj, ktorý sa oplatí spustiť znova; staré jednorazovky sú v `scripts/archive/`.
+- **Nová tabuľka alebo stĺpec** = nový súbor v `database/schema/` alebo `database/migrations/`.
+
 ## Lokálne spustenie
 
 Web je postavený na Next.js 16, Reacte 19, TypeScripte, Tailwind CSS 4, D3 Sankey/Recharts a Supabase. Samotné rozhranie a kontrola zostavenia nevyžadujú prístup do databázy; kľúče v `.env.local` (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) sú potrebné pre živé zberné skripty.
