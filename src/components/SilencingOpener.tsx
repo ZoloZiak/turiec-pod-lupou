@@ -72,7 +72,7 @@ export default function SilencingOpener() {
       {hasSplit && (
         <div className="mb-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border border-amber-300 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/30 p-4">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300 mb-1">
+            <p className="text-[11px] font-bold  text-amber-700 dark:text-amber-300 mb-1">
               Predtým (do zmeny pravidla)
             </p>
             <p className="text-3xl font-extrabold text-body">
@@ -84,7 +84,7 @@ export default function SilencingOpener() {
             </p>
           </div>
           <div className="rounded-xl border border-rose-300 dark:border-rose-900/70 bg-rose-50 dark:bg-rose-950/30 p-4">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300 mb-1">
+            <p className="text-[11px] font-bold  text-rose-700 dark:text-rose-300 mb-1">
               Odvtedy (po zmene pravidla)
             </p>
             <p className="text-3xl font-extrabold text-body">

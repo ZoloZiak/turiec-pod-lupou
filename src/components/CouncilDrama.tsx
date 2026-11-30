@@ -60,7 +60,7 @@ export default function CouncilDrama({ drama }: { drama: Drama }) {
     <article className="bg-card rounded-2xl border border-line overflow-hidden">
       {/* hlavička */}
       <div className="p-6 border-b border-line">
-        <span className="text-xs font-bold uppercase tracking-wide text-purple-400">{drama.kicker}</span>
+        <span className="text-xs font-bold  text-purple-400">{drama.kicker}</span>
         <h2 className="text-2xl font-extrabold text-body mt-1">{drama.title}</h2>
         <p className="text-muted mt-3 max-w-3xl">{drama.summary}</p>
       </div>
@@ -88,7 +88,7 @@ export default function CouncilDrama({ drama }: { drama: Drama }) {
 
       {/* čo sa zmenilo — jadro príbehu */}
       <div className="px-6 pb-6">
-        <h3 className="text-sm font-bold text-body mb-3 uppercase tracking-wide">Čo sa medzi hlasovaniami zmenilo</h3>
+        <h3 className="text-sm font-bold text-body mb-3 ">Čo sa medzi hlasovaniami zmenilo</h3>
         <div className="space-y-3">
           {drama.changes.map((c) => (
             <div key={c.name} className="bg-elevated rounded-xl p-4 border border-line">

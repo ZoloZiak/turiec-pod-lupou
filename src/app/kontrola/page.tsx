@@ -131,17 +131,17 @@ function KontrolaContent() {
         {/* STAT KARTY */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button onClick={() => setTab("faktury")} className={`text-left bg-card p-6 rounded-2xl border shadow-lg transition-colors ${tab === "faktury" ? "border-amber-500/50" : "border-line hover:border-amber-500/30"}`}>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2 flex items-center gap-1.5"><FileWarning className="w-4 h-4" aria-hidden="true" /> Faktúry bez zmluvy</p>
+            <p className="text-xs font-bold  text-amber-400 mb-2 flex items-center gap-1.5"><FileWarning className="w-4 h-4" aria-hidden="true" /> Faktúry bez zmluvy</p>
             <p className="text-3xl font-black text-body">{loading ? "…" : invoiceFlags.length}</p>
             <p className="text-sm text-muted mt-1">{loading ? "" : formatEur(invoiceSum)}</p>
           </button>
           <button onClick={() => setTab("objednavky")} className={`text-left bg-card p-6 rounded-2xl border shadow-lg transition-colors ${tab === "objednavky" ? "border-amber-500/50" : "border-line hover:border-amber-500/30"}`}>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2 flex items-center gap-1.5"><ShoppingCart className="w-4 h-4" aria-hidden="true" /> Objednávky bez zmluvy</p>
+            <p className="text-xs font-bold  text-amber-400 mb-2 flex items-center gap-1.5"><ShoppingCart className="w-4 h-4" aria-hidden="true" /> Objednávky bez zmluvy</p>
             <p className="text-3xl font-black text-body">{ORDER_FLAGS.length}</p>
             <p className="text-sm text-muted mt-1">{formatEur(orderSum)}</p>
           </button>
           <button onClick={() => setTab("rpvs")} className={`text-left bg-card p-6 rounded-2xl border shadow-lg transition-colors ${tab === "rpvs" ? "border-amber-500/50" : "border-line hover:border-amber-500/30"}`}>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2 flex items-center gap-1.5"><ShieldAlert className="w-4 h-4" aria-hidden="true" /> Mimo RPVS (nad 100k)</p>
+            <p className="text-xs font-bold  text-amber-400 mb-2 flex items-center gap-1.5"><ShieldAlert className="w-4 h-4" aria-hidden="true" /> Mimo RPVS (nad 100k)</p>
             <p className="text-3xl font-black text-body">{loading ? "…" : rpvsFlags.length}</p>
             <p className="text-sm text-muted mt-1">zákaziek nad 100 000 €</p>
           </button>
@@ -159,7 +159,7 @@ function KontrolaContent() {
           </div>
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Hľadať dodávateľa, predmet…"
+            <input value={query} onChange={e => setQuery(e.target.value)} aria-label="Hľadať dodávateľa, predmet…" placeholder="Hľadať dodávateľa, predmet…"
               className="w-full bg-card border border-line rounded-xl pl-10 pr-4 py-2.5 text-body placeholder:text-muted focus:outline-none focus:border-amber-500/50" />
           </div>
           <button onClick={copyShareLink}

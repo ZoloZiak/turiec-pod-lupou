@@ -72,9 +72,9 @@ export default function CouncilCircle({ nodes, edges }: { nodes: CircleNode[]; e
         </g>
       </svg>
       <div className="flex flex-wrap justify-center gap-4 mt-2 text-sm">
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full" style={{ background: COLORS.jadro }} /> koaličné jadro</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full" style={{ background: COLORS.opozicia }} /> opozičný tábor</span>
-        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full" style={{ background: COLORS.swing }} /> medzi tábormi (swing)</span>
+        <span className="flex items-center gap-1.5">koaličné jadro</span>
+                <span className="flex items-center gap-1.5">opozičný tábor</span>
+                <span className="flex items-center gap-1.5">medzi tábormi (swing)</span>
       </div>
     </div>
   );

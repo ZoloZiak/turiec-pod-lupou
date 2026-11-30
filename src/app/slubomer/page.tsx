@@ -102,7 +102,7 @@ export default async function SlubomerPage() {
                 <div key={promise.id} className="p-6 hover:bg-surface transition-colors">
                   <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-3">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted mb-1 block">
+                      <span className="text-xs font-bold  text-muted mb-1 block">
                         Politik: {promise.politician_name}
                       </span>
                       <h3 className="text-xl font-bold text-body">{promise.title}</h3>
@@ -125,7 +125,7 @@ export default async function SlubomerPage() {
                   {/* Prepojené zmluvy */}
                   {txs.length > 0 && (
                     <div className="mt-4 bg-surface rounded-xl border border-line p-4">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-muted mb-3 flex items-center gap-1">
+                      <h4 className="text-xs font-bold  text-muted mb-3 flex items-center gap-1">
                         <FileText className="w-4 h-4" aria-hidden="true" /> Dôkazy z CRZ / Faktúr
                       </h4>
                       <div className="space-y-2">

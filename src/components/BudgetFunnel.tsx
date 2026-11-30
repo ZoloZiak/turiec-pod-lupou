@@ -72,7 +72,7 @@ export default function BudgetFunnel() {
 
       {/* ── DESKTOP: SVG sankey lievik ── */}
       <div className="hidden lg:block bg-card border border-line rounded-3xl p-6 shadow-2xl">
-        <div className="flex items-center justify-between mb-2 px-1 text-[11px] font-bold uppercase tracking-widest text-muted">
+        <div className="flex items-center justify-between mb-2 px-1 text-[11px] font-bold  text-muted">
           <span>① Odkiaľ prídu · {eurMil(TOTAL_IN)}</span>
           <span>② Mesto rozhodne</span>
           <span>③ Kam idú · {eurMil(TOTAL_OUT)} + rezerva</span>
@@ -162,7 +162,7 @@ export default function BudgetFunnel() {
         <StackList title={`① Odkiaľ prídu · ${eurMil(TOTAL_IN)}`} items={INCOME} />
         <div className="flex justify-center"><ArrowRight className="w-5 h-5 text-muted rotate-90" aria-hidden="true" /></div>
         <div className="rounded-2xl border-2 border-emerald-500/60 bg-emerald-500/10 px-4 py-3 text-center">
-          <p className="text-xs uppercase tracking-widest text-muted">Rozhoduje</p>
+          <p className="text-xs  text-muted">Rozhoduje</p>
           <p className="font-black text-emerald-400">Mesto Martin</p>
           <p className="text-xs text-muted mt-0.5">prejde {eurMil(TOTAL_IN)}</p>
         </div>
@@ -196,7 +196,7 @@ function StackList({ title, items, right }: { title: string; items: FlowNode[]; 
   const amount = (id: string) => LINKS.filter((l) => l.source === id || l.target === id).reduce((s, l) => s + l.value, 0);
   return (
     <div>
-      <p className="text-[11px] font-bold uppercase tracking-widest text-muted mb-2 px-1">{title}</p>
+      <p className="text-[11px] font-bold  text-muted mb-2 px-1">{title}</p>
       <div className="space-y-2">
         {items.map((n) => (
           <button key={n.id} onClick={() => n.href && router.push(n.href)}

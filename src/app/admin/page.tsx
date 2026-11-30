@@ -296,9 +296,10 @@ export default function AdminPage() {
           <h2 className="text-2xl font-bold text-center mb-6">Administrácia</h2>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-body mb-1">Heslo</label>
+              <label htmlFor="admin-password" className="block text-sm font-medium text-body mb-1">Heslo</label>
               <input 
-                type="password" 
+                id="admin-password"
+                type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full border border-line rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none"

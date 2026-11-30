@@ -130,19 +130,19 @@ export default function DodavateliaPage() {
             {/* SUHRN */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-card border border-line rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2 flex items-center gap-1.5">
+                <p className="text-xs font-bold  text-muted mb-2 flex items-center gap-1.5">
                   <Users className="w-4 h-4 text-emerald-400" aria-hidden="true" /> Počet dodávateľov
                 </p>
                 <div className="text-3xl font-black text-body">{suppliers.length.toLocaleString("sk-SK")}</div>
               </div>
               <div className="bg-card border border-line rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2 flex items-center gap-1.5">
+                <p className="text-xs font-bold  text-muted mb-2 flex items-center gap-1.5">
                   <Coins className="w-4 h-4 text-emerald-400" aria-hidden="true" /> Spolu vyplatené
                 </p>
                 <div className="text-3xl font-black text-body">{formatEur(totalPaid)}</div>
               </div>
               <div className="bg-card border border-line rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2 flex items-center gap-1.5">
+                <p className="text-xs font-bold  text-muted mb-2 flex items-center gap-1.5">
                   <Trophy className="w-4 h-4 text-emerald-400" aria-hidden="true" /> Najväčší dodávateľ
                 </p>
                 {biggest ? (
@@ -163,6 +163,7 @@ export default function DodavateliaPage() {
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  aria-label="Hľadať dodávateľa alebo IČO…"
                   placeholder="Hľadať dodávateľa alebo IČO…"
                   className="w-full bg-card border border-line rounded-xl pl-10 pr-4 py-2.5 text-body placeholder:text-muted focus:outline-none focus:border-emerald-500/50"
                 />

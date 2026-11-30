@@ -71,22 +71,22 @@ export default function ObjednavkyPage() {
         {/* STAT KARTY */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Objednávky spolu</p>
+            <p className="text-xs font-bold  text-muted mb-2">Objednávky spolu</p>
             <p className="text-3xl font-black text-body">{formatEur(stats.totalOrdered)}</p>
             <p className="text-sm text-muted mt-1">{stats.orderCount.toLocaleString("sk-SK")} objednávok</p>
           </div>
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Veľké (od {formatEur(stats.bigThreshold)})</p>
+            <p className="text-xs font-bold  text-muted mb-2">Veľké (od {formatEur(stats.bigThreshold)})</p>
             <p className="text-3xl font-black text-body">{stats.bigOrderCount}</p>
             <p className="text-sm text-muted mt-1">{stats.bigOrdersMatchedIco} s prideleným IČO</p>
           </div>
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">Bez zmluvy (otáznik)</p>
+            <p className="text-xs font-bold  text-amber-400 mb-2">Bez zmluvy (otáznik)</p>
             <p className="text-3xl font-black text-amber-400">{redFlagCount}</p>
             <p className="text-sm text-muted mt-1">{formatEur(redFlagSum)}</p>
           </div>
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Rozsah</p>
+            <p className="text-xs font-bold  text-muted mb-2">Rozsah</p>
             <p className="text-3xl font-black text-body">2016–2026</p>
             <p className="text-sm text-muted mt-1">roky 2011–2015 v zdroji neúplné</p>
           </div>
@@ -123,6 +123,7 @@ export default function ObjednavkyPage() {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                aria-label="Hľadať dodávateľa, predmet, číslo objednávky…"
                 placeholder="Hľadať dodávateľa, predmet, číslo objednávky…"
                 className="w-full bg-card border border-line rounded-xl pl-10 pr-4 py-2.5 text-body placeholder:text-muted focus:outline-none focus:border-emerald-500/50"
               />

@@ -88,19 +88,19 @@ export default function ZmluvyPage() {
         {/* STAT KARTY */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Zmlúv spolu</p>
+            <p className="text-xs font-bold  text-muted mb-2">Zmlúv spolu</p>
             <p className="text-3xl font-black text-body">{stats.totalContracts.toLocaleString("sk-SK")}</p>
           </div>
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">S cenou</p>
+            <p className="text-xs font-bold  text-muted mb-2">S cenou</p>
             <p className="text-3xl font-black text-body">{stats.pricedContracts.toLocaleString("sk-SK")}</p>
           </div>
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Veľké (od {formatEur(stats.bigThreshold)})</p>
+            <p className="text-xs font-bold  text-muted mb-2">Veľké (od {formatEur(stats.bigThreshold)})</p>
             <p className="text-3xl font-black text-body">{stats.bigCount.toLocaleString("sk-SK")}</p>
           </div>
           <div className="bg-card p-6 rounded-2xl border border-line shadow-lg">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Rozsah</p>
+            <p className="text-xs font-bold  text-muted mb-2">Rozsah</p>
             <p className="text-3xl font-black text-body">2011–2026</p>
           </div>
         </div>
@@ -112,6 +112,7 @@ export default function ZmluvyPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label="Hľadať zmluvnú stranu, predmet, číslo zmluvy…"
               placeholder="Hľadať zmluvnú stranu, predmet, číslo zmluvy…"
               className="w-full bg-card border border-line rounded-xl pl-10 pr-4 py-2.5 text-body placeholder:text-muted focus:outline-none focus:border-emerald-500/50"
             />

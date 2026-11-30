@@ -30,12 +30,11 @@ export default function RpvsBadge({ ico, name, compact = false }: { ico: string;
 
   if (status === 'loading') {
     if (compact) {
-      return <span className="w-3.5 h-3.5 border-2 border-line border-t-slate-500 rounded-full animate-spin inline-block" aria-label="Overujem RPVS" />;
+      return <span className="sr-only">Overujem RPVS</span>;
     }
     return (
       <div className="inline-flex items-center gap-1 px-2 py-1 bg-elevated text-muted text-xs font-semibold rounded border border-line">
-        <span className="w-3 h-3 border-2 border-line border-t-slate-500 rounded-full animate-spin"></span>
-        Overujem RPVS...
+        <span>Overujem RPVS...</span>
       </div>
     );
   }

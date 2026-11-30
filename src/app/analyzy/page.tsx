@@ -249,15 +249,15 @@ export default function AnalyzyPage() {
             {/* SUHRN */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-card border border-line rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Analyzované výdavky</p>
+                <p className="text-xs font-bold  text-muted mb-2">Analyzované výdavky</p>
                 <div className="text-3xl font-black text-body">{formatEur(analysis.totalExpenses)}</div>
               </div>
               <div className="bg-card border border-line rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Zmlúv v analýze</p>
+                <p className="text-xs font-bold  text-muted mb-2">Zmlúv v analýze</p>
                 <div className="text-3xl font-black text-body">{analysis.txCount.toLocaleString("sk-SK")}</div>
               </div>
               <div className="bg-card border border-line rounded-2xl p-6">
-                <p className="text-xs font-bold uppercase tracking-widest text-muted mb-2">Sledovaných organizácií</p>
+                <p className="text-xs font-bold  text-muted mb-2">Sledovaných organizácií</p>
                 <div className="text-3xl font-black text-body">{analysis.orgIndex.length}</div>
               </div>
             </div>

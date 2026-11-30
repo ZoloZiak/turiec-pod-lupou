@@ -126,7 +126,7 @@ export default function SiteNav() {
                 <button
                   onClick={() => setDropdown(isOpen ? null : g.key)}
                   aria-expanded={isOpen}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isOpen || groupActive(g) ? `bg-elevated ${accentText[g.accent]}` : "text-body hover:bg-elevated"
                   }`}
                 >
@@ -135,7 +135,7 @@ export default function SiteNav() {
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {isOpen && (
-                  <div className="absolute left-0 mt-2 w-72 bg-card border border-line rounded-xl shadow-2xl p-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="absolute left-0 mt-2 w-72 bg-card border border-line rounded-xl shadow-2xl p-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-150">
                     <p className="px-3 pt-1.5 pb-2 text-[11px] font-semibold text-muted italic">{g.question}</p>
                     {g.items.map(it => {
                       const ItIcon = it.icon;
@@ -180,7 +180,7 @@ export default function SiteNav() {
             const Icon = g.icon;
             return (
               <div key={g.key}>
-                <p className={`flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-2 ${accentText[g.accent]}`}>
+                <p className={`flex items-center gap-2 text-xs font-bold mb-2 ${accentText[g.accent]}`}>
                   <Icon className="w-4 h-4" /> {g.label}
                 </p>
                 <div className="flex flex-col gap-2">

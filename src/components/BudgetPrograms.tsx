@@ -135,15 +135,15 @@ export default function BudgetPrograms() {
         </p>
         <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
           <div>
-            <p className="text-xs text-muted uppercase tracking-wide">Výdavky spolu</p>
+            <p className="text-xs text-muted ">Výdavky spolu</p>
             <p className="text-2xl font-extrabold text-body tabular-nums">{eur(data.totalExpenditure)}</p>
           </div>
           <div>
-            <p className="text-xs text-muted uppercase tracking-wide">z toho bežné</p>
+            <p className="text-xs text-muted ">z toho bežné</p>
             <p className="text-lg font-bold text-body tabular-nums">{eur(data.totalBezne)}</p>
           </div>
           <div>
-            <p className="text-xs text-muted uppercase tracking-wide">z toho kapitálové (investície)</p>
+            <p className="text-xs text-muted ">z toho kapitálové (investície)</p>
             <p className="text-lg font-bold text-body tabular-nums">{eur(data.totalKapital)}</p>
           </div>
         </div>

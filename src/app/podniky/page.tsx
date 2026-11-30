@@ -160,7 +160,7 @@ export default function PodnikyPage() {
 
             {/* LIST OF ALL MUNICIPAL COMPANIES */}
             <div className="space-y-4">
-              <h2 className="text-lg font-bold text-muted uppercase tracking-wider">Všetky mestské podniky ({podniky.length})</h2>
+              <h2 className="text-lg font-bold text-muted ">Všetky mestské podniky ({podniky.length})</h2>
               {podniky.map(p => (
                 <div key={p.id} className="bg-card rounded-2xl shadow-lg border border-line p-6 flex flex-col md:flex-row gap-6 justify-between items-center hover:border-line transition-colors">
                   <div>

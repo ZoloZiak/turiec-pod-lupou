@@ -85,7 +85,7 @@ export default function SupplierProfilePage() {
 
   const handleShare = () => {
     if (!data?.supplier) return;
-    const shareText = `🔎 Turiec pod Lupou: Dodávateľ ${data.supplier.name} zrealizoval pre verejný sektor v Turci zmluvy za ${formatEur(data.stats.totalAmount)} (${data.stats.totalCount} zákaziek). Pozri detail: ${window.location.href}`;
+    const shareText = `Turiec pod Lupou: Dodávateľ ${data.supplier.name} zrealizoval pre verejný sektor v Turci zmluvy za ${formatEur(data.stats.totalAmount)} (${data.stats.totalCount} zákaziek). Pozri detail: ${window.location.href}`;
     navigator.clipboard.writeText(shareText);
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);
@@ -98,7 +98,7 @@ export default function SupplierProfilePage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-surface flex items-center justify-center">
-        <div className="text-muted font-medium animate-pulse">Načítavam profil...</div>
+        <div className="text-muted font-medium">Načítavam profil...</div>
       </div>
     );
   }
@@ -160,7 +160,7 @@ export default function SupplierProfilePage() {
           <button
             onClick={handleShare}
             aria-label="Zdieľať profil dodávateľa"
-            className="flex items-center gap-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-all shadow-sm active:scale-95"
+            className="flex items-center gap-2 text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors shadow-sm active:scale-95"
           >
             {copied ? (
               <>
@@ -182,7 +182,7 @@ export default function SupplierProfilePage() {
         {/* KPI CARDS */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="bg-card p-6 rounded-2xl shadow-sm border border-line flex flex-col justify-center">
-            <p className="text-sm font-medium text-muted uppercase tracking-wider mb-1">Identifikácia</p>
+            <p className="text-sm font-medium text-muted  mb-1">Identifikácia</p>
             <p className="text-2xl font-bold font-mono text-body">{isNoIco ? "Neznáme IČO" : supplier.ico}</p>
             {isValidIco(supplier.ico) && (
               <div className="flex gap-3 mt-3">
@@ -202,22 +202,22 @@ export default function SupplierProfilePage() {
           </div>
           
           <div className="bg-card p-6 rounded-2xl shadow-sm border border-line flex flex-col justify-center">
-            <p className="text-sm font-medium text-muted uppercase tracking-wider mb-1">Celkové príjmy z mesta</p>
+            <p className="text-sm font-medium text-muted  mb-1">Celkové príjmy z mesta</p>
             <p className="text-3xl font-bold text-body">{formatEur(stats.totalAmount)}</p>
           </div>
 
           <div className="bg-card p-6 rounded-2xl shadow-sm border border-line flex flex-col justify-center">
-            <p className="text-sm font-medium text-muted uppercase tracking-wider mb-1">Počet zákaziek</p>
+            <p className="text-sm font-medium text-muted  mb-1">Počet zákaziek</p>
             <p className="text-3xl font-bold text-body">{stats.totalCount}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-indigo-50 to-white dark:from-card dark:to-card p-6 rounded-2xl shadow-sm border border-indigo-100 dark:border-line flex flex-col justify-center relative overflow-hidden">
+          <div className="bg-card p-6 rounded-2xl shadow-sm border border-indigo-100 dark:border-line flex flex-col justify-center relative overflow-hidden">
             <div className="absolute top-0 right-0 p-4 opacity-10">
               <TrendingUp className="w-16 h-16 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             </div>
-            <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300 uppercase tracking-wider mb-1 relative z-10">Zisk (FinStat AI Proxy)</p>
+            <p className="text-sm font-medium text-indigo-700 dark:text-indigo-300  mb-1 relative z-10">Zisk (FinStat AI Proxy)</p>
             {finstatData === null ? (
-              <p className="text-sm text-muted animate-pulse mt-2">Analyzujem živé dáta...</p>
+              <p className="text-sm text-muted mt-2">Analyzujem živé dáta...</p>
             ) : finstatData.zisk !== null ? (
               <>
                 <p className={`text-3xl font-bold relative z-10 ${finstatData.zisk < 0 ? 'text-red-600' : 'text-emerald-600'}`}>
@@ -234,7 +234,7 @@ export default function SupplierProfilePage() {
         {/* MÍĽNIKY SPOLUPRÁCE (časová os v číslach) */}
         {hasMilestones && (
           <div className="mb-6">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-muted mb-3">Spolupráca s mestom</h3>
+            <h3 className="text-sm font-bold  text-muted mb-3">Spolupráca s mestom</h3>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="bg-card p-4 rounded-xl border border-line">
                 <p className="text-xs text-muted mb-1">Prvá zákazka</p>
@@ -309,7 +309,7 @@ export default function SupplierProfilePage() {
                       </td>
                       <td className="px-6 py-4 text-right">
                         {t.superseded && (
-                          <span className="block text-[10px] font-bold uppercase tracking-wide text-slate-400 mb-1" title="Starší dodatok tej istej zmluvy — CRZ v ňom uvádza celkovú cenu diela. Do súčtu sa ráta len posledný (najvyšší) dodatok.">
+                          <span className="block text-[10px] font-bold  text-slate-400 mb-1" title="Starší dodatok tej istej zmluvy — CRZ v ňom uvádza celkovú cenu diela. Do súčtu sa ráta len posledný (najvyšší) dodatok.">
                             Prepísaný dodatok
                           </span>
                         )}
@@ -353,7 +353,7 @@ export default function SupplierProfilePage() {
                       {formatEur(t.amount_eur)}
                     </span>
                     {t.superseded && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-elevated text-slate-400 border border-line" title="Starší dodatok tej istej zmluvy — do súčtu sa ráta len posledný dodatok.">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold  bg-elevated text-slate-400 border border-line" title="Starší dodatok tej istej zmluvy — do súčtu sa ráta len posledný dodatok.">
                         Prepísaný
                       </span>
                     )}

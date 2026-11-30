@@ -74,7 +74,7 @@ export default function MajetkyPage() {
               placeholder="Vyhľadať funkcionára (napr. Ján Danko)..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-surface border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-card transition-all text-body"
+              className="w-full pl-12 pr-4 py-3 bg-surface border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-card transition-colors text-body"
             />
           </div>
         </div>
