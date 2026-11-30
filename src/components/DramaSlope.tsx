@@ -125,9 +125,12 @@ export default function DramaSlope({
       </svg>
 
       <div className="flex flex-wrap justify-center gap-4 mt-2 text-xs text-muted">
-        <span>za</span>
-                <span>proti</span>
-                <span>neprítomný</span>
+        {/* unslop-anything-ignore status-dot: legend swatch, colour is the key */}
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full" style={{ background: COL.ZA }} /> za</span>
+        {/* unslop-anything-ignore status-dot: legend swatch, colour is the key */}
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full" style={{ background: COL.PROTI }} /> proti</span>
+        {/* unslop-anything-ignore status-dot: legend swatch, colour is the key */}
+        <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full" style={{ background: COL.NEPRÍTOMNÝ }} /> neprítomný</span>
         <span className="flex items-center gap-1.5"><span className="inline-block w-4 border-t border-dashed border-current" /> hranica na schválenie</span>
       </div>
       <p className="text-xs text-muted text-center mt-2 max-w-xl mx-auto">

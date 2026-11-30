@@ -23,7 +23,7 @@ export default function InfoIcon({
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
-  const popRef = useRef<HTMLButtonElement>(null);
+  const popRef = useRef<HTMLSpanElement>(null);
 
   // Position the popover above the icon, clamped into the viewport.
   useLayoutEffect(() => {
@@ -44,6 +44,16 @@ export default function InfoIcon({
     // Re-place after the popover has measured its real size.
     const id = requestAnimationFrame(place);
     return () => cancelAnimationFrame(id);
+  }, [open]);
+
+  // Native listener (not a JSX onClick on a non-interactive element): keeps
+  // clicks inside the popover from reaching a clickable parent row.
+  useEffect(() => {
+    const el = popRef.current;
+    if (!open || !el) return;
+    const stop = (e: Event) => e.stopPropagation();
+    el.addEventListener("click", stop);
+    return () => el.removeEventListener("click", stop);
   }, [open]);
 
   useEffect(() => {
@@ -83,16 +93,14 @@ export default function InfoIcon({
         <Icon className="w-4 h-4" />
       </button>
       {open && (
-        <button
+        <span
           ref={popRef}
-          type="button"
-          aria-label="Zavrieť vysvetlenie"
-          onClick={(e) => e.stopPropagation()}
+          role="tooltip"
           style={pos ? { left: pos.left, top: pos.top } : { left: -9999, top: -9999 }}
           className="fixed z-[60] w-max max-w-[calc(100vw-24px)] rounded-lg border border-line bg-card p-2.5 text-xs font-normal leading-snug text-body shadow-lg"
         >
           {children}
-        </button>
+        </span>
       )}
     </>
   );

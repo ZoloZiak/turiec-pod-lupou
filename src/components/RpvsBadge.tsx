@@ -30,11 +30,14 @@ export default function RpvsBadge({ ico, name, compact = false }: { ico: string;
 
   if (status === 'loading') {
     if (compact) {
-      return <span className="sr-only">Overujem RPVS</span>;
+      // unslop-anything-ignore status-dot: loading spinner, not a status dot
+      return <span className="w-3.5 h-3.5 border-2 border-line border-t-slate-500 rounded-full motion-safe:animate-spin inline-block" role="status" aria-label="Overujem RPVS" />;
     }
     return (
       <div className="inline-flex items-center gap-1 px-2 py-1 bg-elevated text-muted text-xs font-semibold rounded border border-line">
-        <span>Overujem RPVS...</span>
+        {/* unslop-anything-ignore status-dot: loading spinner, not a status dot */}
+        <span className="w-3 h-3 border-2 border-line border-t-slate-500 rounded-full motion-safe:animate-spin" aria-hidden="true"></span>
+        Overujem RPVS...
       </div>
     );
   }
