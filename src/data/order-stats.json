@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-01T10:56:22.881Z",
+  "generatedAt": "2026-12-01T22:06:52.323Z",
   "source": "egov.martin.sk CORA sekcia 781 (objednávky) — open-data JSON export",
   "sourceUrl": "https://egov.martin.sk/Default.aspx?NavigationState=781:0:",
   "note": "Precompute objednávok. Do klienta idú agregáty + veľké objednávky ≥10k € (rovnaká škálovacia logika ako faktúry). IČO z presného meno-matchu na entities; bez zhody null. hasContract = dodávateľ má zmluvu mesta/CRZ (supplier-contracts.json).",
-  "totalOrdered": 49079905.11,
-  "orderCount": 91845,
+  "totalOrdered": 49713569.03,
+  "orderCount": 92743,
   "bigThreshold": 10000,
-  "bigOrderCount": 543,
-  "bigOrdersMatchedIco": 469,
+  "bigOrderCount": 546,
+  "bigOrdersMatchedIco": 471,
   "byYear": {
     "2010": {
       "count": 5,
@@ -66,16 +66,16 @@
       "sum": 4381089.51
     },
     "2024": {
-      "count": 8069,
-      "sum": 4854325.32
+      "count": 8070,
+      "sum": 4854384.12
     },
     "2025": {
-      "count": 8034,
-      "sum": 5918327.45
+      "count": 8036,
+      "sum": 5920192.05
     },
     "2026": {
-      "count": 6274,
-      "sum": 5824503.5
+      "count": 7169,
+      "sum": 6456244.02
     }
   },
   "bigOrders": [
@@ -607,6 +607,16 @@
       "date": "2024-08-27",
       "text": "Terénne úpravy  a prípojky  inžinierskych sietí pre položenie  kontajnérov pre Nízkoprahové centrum v lokalite na Kameni v Martine , k.ú. Martin. Zakladanie stavby,vonkajší rozvod vodovodu a kanalizácie, NN prípojka, bleskozvod, prístupový chodník  v zmysle projektovej dokumentácie., množ.: 1 , jedn",
       "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "2026225",
+      "supplier": "Skynet Martin, s.r.o.",
+      "ico": null,
+      "amount_eur": 40010.18,
+      "date": "2026-10-26",
+      "text": "Objednávame si u Vás:fotovoltické zariadenie podľa zmluvy o dielo, množ.: 1 , jedn. cena: 40 010,1800 EUR, spolu: 40 010,18 EUR",
+      "hasContract": false,
       "suspicious": false
     },
     {
@@ -2180,6 +2190,16 @@
       "suspicious": true
     },
     {
+      "cislo": "20260516",
+      "supplier": "Tibor Struhárik",
+      "ico": "44793545",
+      "amount_eur": 18130,
+      "date": "2026-11-09",
+      "text": "oprava časti vzduchoteniky pre šatne Muži a Ženy, množ.: 1 , jedn. cena: 4 980,0000 EUR, spolu: 4 980,00 EUR,\rvýmena izolácie kúrenárskeho potrebia pre malý bazén, množ.: 1 , jedn. cena: 3 200,0000 EUR, spolu: 3 200,00 EUR,\rVýmena akumulačnej nádrže TÚV a úprava rozvodu TÚV vo výmenníkovej stanici, ",
+      "hasContract": true,
+      "suspicious": false
+    },
+    {
       "cislo": "20180995",
       "supplier": "AQVAREL s.r.o.",
       "ico": "47903511",
@@ -3208,6 +3228,16 @@
       "text": "Asfaltovanie časti komunikácie Hlboká - predĺženie po odbočku na Nový Martin v zmysle Vašej ponuky 33-2018 v celkovej cene do (vrátane DPH), množ.: 1 , jedn. cena: 14 097,0600 EUR, spolu: 14 097,06 EUR",
       "hasContract": false,
       "suspicious": true
+    },
+    {
+      "cislo": "20260343",
+      "supplier": "INTEGRA - chránené dielne, n.o.",
+      "ico": null,
+      "amount_eur": 14060.57,
+      "date": "2026-11-05",
+      "text": "1 Skrinka s 3 priestormi, celé dvere, zámok, v. 1110 × š. 836 × h. 400 mm 3 213,97 € 23 263,18 € 641,91 € 789,55 €2 Skrinka so sklom a dvierkami na zámok, v. 1818 × š. 836 × h. 400 mm 1 459,70 € 23 565,43 € 459,70 € 565,43 €3 Skrinka s 5 priestormi, 2/5 dvere, zámok, v. 1818 × š. 836 × h. 400 mm 1 2",
+      "hasContract": false,
+      "suspicious": false
     },
     {
       "cislo": "20140118",
@@ -4721,12 +4751,12 @@
     },
     {
       "cislo": "20181039",
-      "supplier": "INMEDIA, spol. s.r.o.",
-      "ico": null,
+      "supplier": "INMEDIA, spol. s r.o.",
+      "ico": "36019208",
       "amount_eur": 11026,
       "date": "2018-10-23",
       "text": "Kompót ananásový 580 ml kúsky, množ.: 250 ks, jedn. cena: 0,9100 EUR, spolu: 227,50 EUR,\rKompót broskyňový 3500 g Hajduk, množ.: 300 ks, jedn. cena: 5,0000 EUR, spolu: 1 500,00 EUR,\rKompót čerešňový 3500 g Hajduk, množ.: 600 ks, jedn. cena: 4,8000 EUR, spolu: 2 880,00 EUR,\rKompót čerešňový 3500 g be",
-      "hasContract": false,
+      "hasContract": true,
       "suspicious": false
     },
     {
@@ -5020,16 +5050,6 @@
       "suspicious": false
     },
     {
-      "cislo": "2026322",
-      "supplier": "Michal Čížek - PROINTERIÉR",
-      "ico": null,
-      "amount_eur": 10587.8,
-      "date": "2026-10-20",
-      "text": "Celotieniace žalúzie ISSO biele, množ.: 27 trieda, jedn. cena: 388,6800 EUR, spolu: 10 494,36 EUR,\rSiete proti hmyzu 450 x 1000 mm, množ.: 4 ks, jedn. cena: 23,3600 EUR, spolu: 93,44 EUR",
-      "hasContract": false,
-      "suspicious": false
-    },
-    {
       "cislo": "20260443",
       "supplier": "PROMT, s.r.o., Martin",
       "ico": "36401391",
@@ -5117,6 +5137,16 @@
       "date": "2026-10-21",
       "text": "polica na stenu 36x120x30 cm zadná stena HDF, množ.: 24 , jedn. cena: 116,8500 EUR, spolu: 2 804,40 EUR,\rvešiaková stena 90x80x1,8 cm, množ.: 2 , jedn. cena: 86,1000 EUR, spolu: 172,20 EUR,\rpolica na stôl, množ.: 2 , jedn. cena: 88,5600 EUR, spolu: 177,12 EUR,\rparapetná doska L, množ.: 2 , jedn. cen",
       "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "20260724",
+      "supplier": "ESCO Integra, s. r. o.",
+      "ico": null,
+      "amount_eur": 10423.03,
+      "date": "2026-10-19",
+      "text": "Servis VZT - jeseň + 4x požiarne klapky 2026  Servis VZT - jar, jeseň 2027 Servis VZT - jar 2028, množ.: 1 súbor vecí, jedn. cena: 10 423,0300 EUR, spolu: 10 423,03 EUR",
+      "hasContract": false,
       "suspicious": false
     },
     {

@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-01T10:55:34.063Z",
+  "generatedAt": "2026-12-01T22:06:01.961Z",
   "source": "egov.martin.sk CORA 778 (zmluvy mesta) — open-data JSON export",
   "sourceUrl": "https://egov.martin.sk/Default.aspx?NavigationState=778:0:",
   "note": "Prehliadateľné zmluvy mesta Martin (od 2011). Vynechané nájmy hrobových miest (osobné údaje občanov, nie výdavok mesta). Sumy sú per zmluva; celkový súčet neuvádzame, lebo dodatky recyklujú celkovú cenu (nie deltu). Zmluvy nemajú v exporte IČO.",
-  "totalContracts": 20440,
-  "excludedGraves": 10292,
-  "anonymizedPersons": 7797,
-  "pricedContracts": 9321,
+  "totalContracts": 20569,
+  "excludedGraves": 10328,
+  "anonymizedPersons": 7856,
+  "pricedContracts": 9365,
   "bigThreshold": 10000,
-  "bigCount": 1482,
-  "hugeCount": 455,
+  "bigCount": 1487,
+  "hugeCount": 458,
   "byYear": {
     "2002": 1,
     "2005": 1,
@@ -32,34 +32,34 @@
     "2023": 2193,
     "2024": 1386,
     "2025": 1730,
-    "2026": 1282,
+    "2026": 1411,
     "2111": 1,
     "2523": 1
   },
   "topTypes": [
     [
       "Zmluva",
-      3879
+      3946
     ],
     [
       "Dohoda",
-      3828
+      3836
     ],
     [
       "Zmluva o výpožičke",
-      2407
+      2408
     ],
     [
       "Kúpna zmluva",
-      1446
+      1452
     ],
     [
       "Zmluva o nájme",
-      1057
+      1059
     ],
     [
       "Dodatok k zmluve",
-      1021
+      1032
     ],
     [
       "Zmluva o dielo",
@@ -67,23 +67,23 @@
     ],
     [
       "Zmluva o nájme nebytových priestorov",
-      671
+      672
     ],
     [
       "Zmluva o budúcej zmluve",
-      392
+      393
     ],
     [
       "Zmluva o poskytovaní služieb",
-      375
+      376
     ],
     [
       "Zmluva o spolupráci",
-      329
+      330
     ],
     [
       "Nájomná zmluva",
-      265
+      267
     ]
   ]
 }
