@@ -295,7 +295,7 @@ export async function auditAndNotifyTransaction(tx: TransactionForAudit): Promis
 ${displayIco ? `🔍 <a href="https://rpvs.gov.sk/rpvs/Partner/Partner/Vyhladavanie?NazovPodniku=&Ico=${displayIco}">Overiť v RPVS portáli</a>` : ''}
 ${tx.url ? `🔗 <a href="${tx.url}">Zobraziť zmluvu v CRZ</a>` : ''}
 
-<i>Krtko - Turiec pod Lupou</i>`;
+<i>Krtko - Turiec pod Lupou \u{1F50E}</i>`;
 
     telegramSent = await sendTelegramMessage(message, 'HTML');
   }

@@ -124,13 +124,13 @@ export default async function SlubomerPage() {
 
                   {/* Prepojené zmluvy */}
                   {txs.length > 0 && (
-                    <div className="mt-4 bg-surface rounded-xl border border-line p-4">
+                    <div className="mt-4 border-t border-line pt-4">
                       <h4 className="text-xs font-bold  text-muted mb-3 flex items-center gap-1">
                         <FileText className="w-4 h-4" aria-hidden="true" /> Dôkazy z CRZ / Faktúr
                       </h4>
                       <div className="space-y-2">
                         {txs.map((tx: TxRow) => (
-                          <div key={tx.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-card rounded-lg border border-line shadow-sm">
+                          <div key={tx.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 border-b border-line">
                             <span className="text-sm font-medium text-body line-clamp-1 flex-1" title={tx.subject}>
                               {tx.subject}
                             </span>

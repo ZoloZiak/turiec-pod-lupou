@@ -63,7 +63,7 @@ async function runAudit() {
     }
   }
 
-  const summary = `Krtko Audit dokončený! Skontrolovaných: ${totalAudited} zmlúv nad 100k €. Detekovaných podozrivých: ${suspiciousCount}, Odeslaných Telegram notifikácií: ${telegramAlertsCount}.`;
+  const summary = `\u{1F389} Krtko Audit dokončený! Skontrolovaných: ${totalAudited} zmlúv nad 100k €. Detekovaných podozrivých: ${suspiciousCount}, Odeslaných Telegram notifikácií: ${telegramAlertsCount}.`;
   console.log(`\n${summary}`);
 
   await supabase.from('system_logs').insert({

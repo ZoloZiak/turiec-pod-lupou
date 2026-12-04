@@ -114,17 +114,17 @@ export default function PodnikyPage() {
               </div>
 
               {compA && compB && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-surface/60 p-6 rounded-xl border border-line">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-line pt-6">
                   {/* COMP A */}
                   <div className="space-y-4 border-b md:border-b-0 md:border-r border-line pb-6 md:pb-0 md:pr-6">
                     <h3 className="text-xl font-extrabold text-emerald-400">{compA.name}</h3>
-                    <div className="flex justify-between items-center bg-card p-3 rounded-lg border border-line">
+                    <div className="flex justify-between items-center py-2 border-b border-line">
                       <span className="text-xs text-muted">Hospodársky výsledok ({compA.year})</span>
                       <span className={`font-bold font-mono ${(compA.profit_loss_eur ?? 0) < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
                         {formatEur(compA.profit_loss_eur ?? 0)}
                       </span>
                     </div>
-                    <div className="flex justify-between items-center bg-card p-3 rounded-lg border border-line">
+                    <div className="flex justify-between items-center py-2 border-b border-line">
                       <span className="text-xs text-muted">Mestská dotácia</span>
                       <span className="font-bold font-mono text-body">{formatEur(compA.city_subsidy_eur ?? 0)}</span>
                     </div>
@@ -138,13 +138,13 @@ export default function PodnikyPage() {
                   {/* COMP B */}
                   <div className="space-y-4">
                     <h3 className="text-xl font-extrabold text-blue-400">{compB.name}</h3>
-                    <div className="flex justify-between items-center bg-card p-3 rounded-lg border border-line">
+                    <div className="flex justify-between items-center py-2 border-b border-line">
                       <span className="text-xs text-muted">Hospodársky výsledok ({compB.year})</span>
                       <span className={`font-bold font-mono ${(compB.profit_loss_eur ?? 0) < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
                         {formatEur(compB.profit_loss_eur ?? 0)}
                       </span>
                     </div>
-                    <div className="flex justify-between items-center bg-card p-3 rounded-lg border border-line">
+                    <div className="flex justify-between items-center py-2 border-b border-line">
                       <span className="text-xs text-muted">Mestská dotácia</span>
                       <span className="font-bold font-mono text-body">{formatEur(compB.city_subsidy_eur ?? 0)}</span>
                     </div>

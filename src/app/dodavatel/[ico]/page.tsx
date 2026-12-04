@@ -85,7 +85,7 @@ export default function SupplierProfilePage() {
 
   const handleShare = () => {
     if (!data?.supplier) return;
-    const shareText = `Turiec pod Lupou: Dodávateľ ${data.supplier.name} zrealizoval pre verejný sektor v Turci zmluvy za ${formatEur(data.stats.totalAmount)} (${data.stats.totalCount} zákaziek). Pozri detail: ${window.location.href}`;
+    const shareText = `\u{1F50E} Turiec pod Lupou: Dodávateľ ${data.supplier.name} zrealizoval pre verejný sektor v Turci zmluvy za ${formatEur(data.stats.totalAmount)} (${data.stats.totalCount} zákaziek). Pozri detail: ${window.location.href}`;
     navigator.clipboard.writeText(shareText);
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);

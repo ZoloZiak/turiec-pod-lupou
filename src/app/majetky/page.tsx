@@ -120,7 +120,7 @@ export default function MajetkyPage() {
                   <h2 className="text-2xl font-bold text-body">{asset.person_name}</h2>
                 </div>
                 <p className="text-muted font-medium">{asset.role}</p>
-                <div className="mt-4 bg-surface p-4 rounded-xl border border-line">
+                <div className="mt-4 border-t border-line pt-4">
                   <p className="text-sm text-muted mb-1">Oficiálny ročný príjem (Mesto)</p>
                   <div className="flex items-center gap-2">
                     <span className="text-2xl font-bold text-body">{formatEur(asset.official_salary_eur)}</span>
@@ -140,7 +140,7 @@ export default function MajetkyPage() {
                   </a>
                 </div>
                 
-                <div className="bg-card border border-line rounded-xl p-5 shadow-inner">
+                <div className="border-t border-line pt-4">
                   <ul className="space-y-3">
                     {asset.declared_assets.split(', ').map((item: string, i: number) => (
                       <li key={i} className="flex items-start gap-2 text-body">
