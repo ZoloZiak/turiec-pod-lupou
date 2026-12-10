@@ -1,0 +1,55 @@
+name: Council Votes Refresh
+
+# Automatická obnova menovitých hlasovaní MsZ Martin (public/data/council-votes.json).
+#
+# Postup: skript nájde na indexe martin.sk nové zasadnutia, stiahne ich H.E.R. PDF,
+# naparsuje ich a pridá k existujúcemu datasetu (--discover --incremental).
+# Koalícia/opozícia na /vzory a /poslanci sa počíta z týchto hlasovaní, takže sa
+# prepočíta sama po nasadení.
+#
+# DÔLEŽITÉ: martin.sk blokuje IP adresy cloudových dátových centier a občas vracia
+# ochrannú stránku proti automatizovanému prístupu. Skript ju zámerne neobchádza.
+# Ak web odpovie takto, beh SKONČÍ CHYBOU (exit 2/4) a nič sa nezapíše, takže uvidíš
+# červený beh v GitHub Actions namiesto ticho zastaraných dát. Vtedy treba beh zopakovať
+# z iného prostredia (lokálne: python3 scripts/pipelines/etl_council_votes.py
+# --discover --incremental --write) a výsledok commitnúť.
+
+on:
+  schedule:
+    # Pondelok a štvrtok o 06:00 UTC (zasadnutia bývajú raz mesačne vo štvrtok)
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-votes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyMuPDF
+        run: pip install pymupdf
+
+      - name: Discover new sessions and append their votes
+        run: python scripts/pipelines/etl_council_votes.py --discover --incremental --write
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/council-votes.json scripts/data/council-sessions-extra.json
+          if git diff --staged --quiet; then
+            echo "Žiadne nové hlasovania — nič sa necommituje."
+          else
+            git commit -m "chore(council): automatická obnova hlasovaní MsZ (nové zasadnutia z martin.sk)"
+            git push
+          fi
