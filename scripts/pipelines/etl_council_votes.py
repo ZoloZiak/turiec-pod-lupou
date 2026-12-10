@@ -9,6 +9,7 @@
 # Použitie:
 #   python3 scripts/pipelines/etl_council_votes.py            # dry-run: parse + report, nezapíše
 #   python3 scripts/pipelines/etl_council_votes.py --write     # zapíše public/data/council-votes.json
+#   ... --discover --incremental --write   # režim pre automatiku: nájde nové zasadnutia a pridá len ich
 #
 # POZNÁMKA O POKRYTÍ (poctivo): PyMuPDF (fitz) spoľahlivo dekóduje 33 z 39 zasadnutí
 # tohto obdobia. 6 starších/odlišných exportov (2023-02-13, 2023-11-20, 2024-01-05,
@@ -55,6 +56,92 @@ SESSIONS = {
     "2026-01-29": ("2623", ["107734"]), "2026-02-19": ("2624", ["107736"]),
     "2026-03-26": ("2625", ["108029"]),
 }
+
+
+# Zasadnutia nájdené automaticky (--discover). Súbor je verziovaný, aby bol beh bez siete
+# reprodukovateľný; ručne dopisovať do SESSIONS vyššie netreba.
+EXTRA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "council-sessions-extra.json")
+INDEX_URL = "https://www.martin.sk/hlasovania/ds-1008"
+_SESSION_LINK_RE = re.compile(
+    r"hlasovania-z-rokovania-zastupitelstva-zo-dna-(\d{2})-(\d{2})-(\d{4})/ds-(\d+)")
+_PDF_ID_RE = re.compile(r"id_dokumenty=(\d+)")
+
+
+class DiscoveryError(RuntimeError):
+    pass
+
+
+def load_extra():
+    if os.path.exists(EXTRA):
+        return json.load(open(EXTRA, encoding="utf-8"))
+    return {}
+
+
+def all_sessions():
+    sessions = dict(SESSIONS)
+    for date, (ds, pids) in load_extra().items():
+        sessions.setdefault(date, (ds, pids))
+    return sessions
+
+
+def _fetch_text(url):
+    # Zámerne bez podvrhnutého User-Agenta a bez obchádzania ochrany webu: ak martin.sk
+    # vráti ochrannú stránku, beh skončí chybou (viď DiscoveryError), nič sa nezapíše.
+    with urllib.request.urlopen(url, timeout=40) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def discover_new_sessions(known):
+    """Nájde na indexe martin.sk zasadnutia, ktoré ešte nie sú v `known`, a doplní ich PDF id."""
+    html = _fetch_text(INDEX_URL)
+    links = {(f"{y}-{m}-{d}", ds) for d, m, y, ds in _SESSION_LINK_RE.findall(html)}
+    if not links:
+        raise DiscoveryError(
+            "Na indexe hlasovaní sa nenašlo žiadne zasadnutie (web pravdepodobne vrátil "
+            "ochrannú stránku proti automatizovanému prístupu alebo zmenil štruktúru). "
+            "Nič sa nezapisuje.")
+    found = {}
+    for date, ds in sorted(links):
+        if date in known:
+            continue
+        page = _fetch_text(session_url(date, ds))
+        pids = sorted(set(_PDF_ID_RE.findall(page)), key=int)
+        if not pids:
+            print(f"  ! {date} (ds-{ds}): stránka zasadnutia neobsahuje žiadne PDF, preskakujem")
+            continue
+        found[date] = (ds, pids)
+    return found
+
+
+def save_extra(found):
+    if not found:
+        return
+    extra = load_extra()
+    for date, (ds, pids) in found.items():
+        extra[date] = [ds, pids]
+    os.makedirs(os.path.dirname(EXTRA), exist_ok=True)
+    with open(EXTRA, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(extra.items())), f, ensure_ascii=False, indent=1)
+
+
+REV_CODE = {v: k for k, v in CODE.items()}
+
+
+def load_existing_votings():
+    """Rozbalí aktuálny kompaktný dataset späť na plochý tvar (pre --incremental)."""
+    if not os.path.exists(OUT):
+        return []
+    data = json.load(open(OUT, encoding="utf-8"))
+    names = data["councillors"]
+    out = []
+    for r in data["votings"]:
+        rows = {names[i]: REV_CODE[ch] for i, ch in enumerate(r["c"]) if ch in REV_CODE}
+        out.append({
+            "date": r["d"], "hlas_no": r["n"], "uzn": r["u"], "title": r["t"], "rows": rows,
+            "za": r["za"], "proti": r["proti"], "zdrzal": r["zdrzal"],
+            "nepr": r["nepr"], "nehl": r["nehl"], "source": r["s"],
+        })
+    return out
 
 
 def session_url(date, ds):
@@ -173,8 +260,26 @@ def to_compact(all_votings):
 
 def main():
     WRITE = "--write" in sys.argv
-    fresh, garbled_dates = [], []
-    for date, (ds, pids) in SESSIONS.items():
+    DISCOVER = "--discover" in sys.argv        # zisti nové zasadnutia z indexu martin.sk
+    INCREMENTAL = "--incremental" in sys.argv  # spracuj len zasadnutia, ktoré ešte nie sú v datasete
+
+    sessions = all_sessions()
+    found = {}
+    if DISCOVER:
+        try:
+            found = discover_new_sessions(sessions)
+        except Exception as e:  # sieť, ochranná stránka, zmena štruktúry
+            print(f"CHYBA pri zisťovaní nových zasadnutí: {e}")
+            sys.exit(2)
+        print(f"Nové zasadnutia na martin.sk: {sorted(found) or 'žiadne'}")
+        sessions.update(found)
+
+    existing = load_existing_votings() if INCREMENTAL else []
+    existing_dates = {v["date"] for v in existing}
+    todo = {d: s for d, s in sessions.items() if d not in existing_dates}
+
+    fresh, garbled_dates, parsed_dates = [], [], set()
+    for date, (ds, pids) in todo.items():
         url = session_url(date, ds)
         session_recs = []
         for pid in pids:
@@ -183,39 +288,67 @@ def main():
             except Exception as e:
                 print(f"  ! {date}/{pid} download zlyhal: {e}")
                 continue
-            recs, _ = parse(path, date, url)
+            try:
+                recs, _ = parse(path, date, url)
+            except Exception as e:  # napr. PDF, ktoré nie je zoznam hlasovaní
+                print(f"  ! {date}/{pid} parse zlyhal: {e}")
+                continue
             if recs and not is_garbled(recs):
                 session_recs.extend(recs)
         if session_recs:
             fresh.extend(build_votings_from_records(session_recs, date, url))
+            parsed_dates.add(date)
         else:
             garbled_dates.append(date)
 
-    fresh_keys = {voting_key(v["date"], v["hlas_no"], v["uzn"]) for v in fresh}
-    print(f"Čerstvo naparsované (fitz): {len(fresh)} hlasovaní z {len(SESSIONS) - len(garbled_dates)} zasadnutí")
+    print(f"Čerstvo naparsované (fitz): {len(fresh)} hlasovaní z {len(parsed_dates)} zasadnutí")
     if garbled_dates:
-        print(f"Fitz nezvláda (font bez ToUnicode): {garbled_dates}")
+        print(f"Bez použiteľných záznamov: {garbled_dates}")
+    if INCREMENTAL:
+        newly_missing = [d for d in garbled_dates if d in found]
+        if newly_missing:
+            # Nové zasadnutie existuje, no PDF sa nepodarilo stiahnuť/prečítať: radšej hlasný
+            # pád než ticho zastaraný web.
+            print(f"CHYBA: nové zasadnutia sa nepodarilo spracovať: {newly_missing}")
+            sys.exit(4)
 
-    # doplň seed (jednorazový backfill fitz-nečitateľných + akékoľvek chýbajúce)
-    seed_added = 0
-    if os.path.exists(SEED):
-        seed = json.load(open(SEED, encoding="utf-8"))
-        for v in seed:
-            if voting_key(v["date"], v["hlas_no"], v["uzn"]) not in fresh_keys:
-                fresh.append(v); seed_added += 1
-        print(f"Doplnené zo seedu: {seed_added} hlasovaní")
+    fresh_keys = {voting_key(v["date"], v["hlas_no"], v["uzn"]) for v in fresh}
+
+    if INCREMENTAL:
+        merged = [v for v in existing
+                  if voting_key(v["date"], v["hlas_no"], v["uzn"]) not in fresh_keys] + fresh
+        print(f"Doterajších hlasovaní: {len(existing)}, pridaných/aktualizovaných: {len(fresh)}")
     else:
-        print("(seed council-votes.seed.json nenájdený — dataset len z fitz)")
+        merged = fresh
+        # doplň seed (jednorazový backfill fitz-nečitateľných + akékoľvek chýbajúce)
+        seed_added = 0
+        if os.path.exists(SEED):
+            seed = json.load(open(SEED, encoding="utf-8"))
+            for v in seed:
+                if voting_key(v["date"], v["hlas_no"], v["uzn"]) not in fresh_keys:
+                    merged.append(v); seed_added += 1
+            print(f"Doplnené zo seedu: {seed_added} hlasovaní")
+        else:
+            print("(seed council-votes.seed.json nenájdený — dataset len z fitz)")
 
-    payload = to_compact(fresh)
+    payload = to_compact(merged)
     print(f"\nSPOLU: {payload['meta']['voting_count']} hlasovaní, "
           f"{len(payload['councillors'])} poslancov, rozsah {payload['meta']['range']}")
+
+    # Poistka: dataset nesmie zmenšiť (napr. po zlyhanej sieti) ani sa ticho prepísať horším.
+    if os.path.exists(OUT):
+        old_n = json.load(open(OUT, encoding="utf-8"))["meta"]["voting_count"]
+        if payload["meta"]["voting_count"] < old_n:
+            print(f"CHYBA: nový dataset ({payload['meta']['voting_count']}) je menší než "
+                  f"doterajší ({old_n}). Nič sa nezapisuje.")
+            sys.exit(3)
 
     if not WRITE:
         print("\n[DRY-RUN] Spusti s --write na zápis public/data/council-votes.json")
         return
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    save_extra({d: v for d, v in found.items() if d in parsed_dates})
     print(f"\n>> zapísané {OUT} ({os.path.getsize(OUT) // 1024} KB)")
 
 
