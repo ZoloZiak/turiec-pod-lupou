@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-01T22:06:52.323Z",
+  "generatedAt": "2027-01-01T12:01:21.406Z",
   "source": "egov.martin.sk CORA sekcia 781 (objednávky) — open-data JSON export",
   "sourceUrl": "https://egov.martin.sk/Default.aspx?NavigationState=781:0:",
   "note": "Precompute objednávok. Do klienta idú agregáty + veľké objednávky ≥10k € (rovnaká škálovacia logika ako faktúry). IČO z presného meno-matchu na entities; bez zhody null. hasContract = dodávateľ má zmluvu mesta/CRZ (supplier-contracts.json).",
-  "totalOrdered": 49713569.03,
-  "orderCount": 92743,
+  "totalOrdered": 50619045.34,
+  "orderCount": 93388,
   "bigThreshold": 10000,
-  "bigOrderCount": 546,
-  "bigOrdersMatchedIco": 471,
+  "bigOrderCount": 557,
+  "bigOrdersMatchedIco": 478,
   "byYear": {
     "2010": {
       "count": 5,
@@ -58,24 +58,24 @@
       "sum": 3495017.7
     },
     "2022": {
-      "count": 7287,
-      "sum": 4121632.72
+      "count": 7288,
+      "sum": 4121732.72
     },
     "2023": {
       "count": 7786,
       "sum": 4381089.51
     },
     "2024": {
-      "count": 8070,
-      "sum": 4854384.12
+      "count": 8071,
+      "sum": 4854456.12
     },
     "2025": {
       "count": 8036,
       "sum": 5920192.05
     },
     "2026": {
-      "count": 7169,
-      "sum": 6456244.02
+      "count": 7812,
+      "sum": 7361548.33
     }
   },
   "bigOrders": [
@@ -126,6 +126,26 @@
       "amount_eur": 125000,
       "date": "2014-07-28",
       "text": "Zväzky pokutových blokov vzor č. 26181B v nominálnej hodnote 10 €, množ.: 5000 , jedn. cena: 10,0000 EUR, spolu: 50 000,00 EUR,\rZväzky pokutových blokov vzor č. 26181C v nominálnej hodnote 15 €, množ.: 5000 , jedn. cena: 15,0000 EUR, spolu: 75 000,00 EUR",
+      "hasContract": false,
+      "suspicious": false
+    },
+    {
+      "cislo": "20260779",
+      "supplier": "Servis pre pozemné komunikácie, s.r.o.",
+      "ico": "NO_ICO_SERVISPREPOZEMN",
+      "amount_eur": 120000,
+      "date": "2026-11-09",
+      "text": ":Opravy výtlkov v zmysle rámcovej zmluvy1/JŠ/2026, č. 611/2026 na miestnych komunikáciách Mesta Martin s množstvom podľa aktuálneho stavu, v zmysle cien podľa prílohy zmluvy., množ.: 1 ks, jedn. cena: 120 000,0000 EUR, spolu: 120 000,00 EUR",
+      "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "2026286",
+      "supplier": "ROSSEČ, s.r.o.",
+      "ico": null,
+      "amount_eur": 116612.18,
+      "date": "2026-12-08",
+      "text": "Objednávame si u Vás stavebné práce na objekte základnej školy podľa zmluvy o dielo  č.17/06/2026, množ.: 1 , jedn. cena: 116 612,1800 EUR, spolu: 116 612,18 EUR",
       "hasContract": false,
       "suspicious": false
     },
@@ -181,12 +201,12 @@
     },
     {
       "cislo": "20180775",
-      "supplier": "KV-mont Martin, s.r.o.",
-      "ico": null,
+      "supplier": "KV - mont Martin, s. r. o.",
+      "ico": "44552483",
       "amount_eur": 80691.85,
       "date": "2018-08-27",
       "text": "modernizáciu CSS križovatky Ul. Jesenského - Kohútova v zmysle PD, ktorá tvorí neoddeliteľnú súčasť tejto objednávky, množ.: 1 , jedn. cena: 80 691,8500 EUR, spolu: 80 691,85 EUR",
-      "hasContract": false,
+      "hasContract": true,
       "suspicious": false
     },
     {
@@ -391,12 +411,12 @@
     },
     {
       "cislo": "20220261",
-      "supplier": "KV-mont Martin, s.r.o.",
-      "ico": null,
+      "supplier": "KV - mont Martin, s. r. o.",
+      "ico": "44552483",
       "amount_eur": 57208.02,
       "date": "2022-05-25",
       "text": "Odstránenie havarijného stavu svetelnej signalizácie na Ul. Mládeže, množ.: 1 , jedn. cena: 57 208,0200 EUR, spolu: 57 208,02 EUR",
-      "hasContract": false,
+      "hasContract": true,
       "suspicious": false
     },
     {
@@ -1061,12 +1081,12 @@
     },
     {
       "cislo": "20250465",
-      "supplier": "TURIMEX, spol. s r.o., Sučany",
-      "ico": "36370223",
+      "supplier": "TURIMEX, spol. s r.o.",
+      "ico": null,
       "amount_eur": 27168.13,
       "date": "2025-12-18",
       "text": "oprava oplotenia školy (IV.časť), množ.: 1 , jedn. cena: 27 168,1300 EUR, spolu: 27 168,13 EUR",
-      "hasContract": true,
+      "hasContract": false,
       "suspicious": false
     },
     {
@@ -1167,6 +1187,16 @@
       "date": "2022-03-04",
       "text": "odstraňovanie porúch na verejnom osvetlení v zmysle cenovej ponuky zo dňa 3.3.2022 a čl. III. ods.3.4 zmluvy č. 2253/21, množ.: 1 , jedn. cena: 25 764,2000 EUR, spolu: 25 764,20 EUR",
       "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "2026267",
+      "supplier": "VVZ Group s. r. o.",
+      "ico": null,
+      "amount_eur": 25484.34,
+      "date": "2026-11-17",
+      "text": "Objednávame si u Vás opravu detského ihriska v MŠ, množ.: 1 , jedn. cena: 25 484,3400 EUR, spolu: 25 484,34 EUR",
+      "hasContract": false,
       "suspicious": false
     },
     {
@@ -1436,6 +1466,16 @@
       "amount_eur": 22645,
       "date": "2022-12-21",
       "text": "posúdenie dopadov zmeny klímy na mesto Martin, množ.: 1 , jedn. cena: 22 645,0000 EUR, spolu: 22 645,00 EUR",
+      "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "2026253",
+      "supplier": "AJA Stavby, s. r. o.",
+      "ico": "52555933",
+      "amount_eur": 22617,
+      "date": "2026-11-09",
+      "text": "Objednávame si u Vás: odstránenie havarijného stavu školskej jedálne., množ.: 1 , jedn. cena: 22 617,0000 EUR, spolu: 22 617,00 EUR",
       "hasContract": true,
       "suspicious": false
     },
@@ -1840,6 +1880,16 @@
       "suspicious": false
     },
     {
+      "cislo": "20260562",
+      "supplier": "RVR STAV s. r. o.",
+      "ico": null,
+      "amount_eur": 19970,
+      "date": "2026-12-01",
+      "text": "oprava stien a výmena obkladu vo vstupnej miestnosti pred bazénom, množ.: 1 , jedn. cena: 4 170,0000 EUR, spolu: 4 170,00 EUR,\roprava stien a výmena obkladu v sprchách Ženy pri malom bazéne, množ.: 1 , jedn. cena: 4 950,0000 EUR, spolu: 4 950,00 EUR,\roprava stien a výmena obkladu v sprchách Muži pri",
+      "hasContract": false,
+      "suspicious": false
+    },
+    {
       "cislo": "20250227",
       "supplier": "STAVBY MV, s.r.o.",
       "ico": "50348582",
@@ -1877,6 +1927,16 @@
       "date": "2025-02-28",
       "text": "Objednávame si u Vás: Doplňujúce stavebné práce a dodávky pred kolaudáciou stavby Atletický štadión - zázemie s tribúnou v Martine I. etapa, množ.: 1 , jedn. cena: 19 875,0800 EUR, spolu: 19 875,08 EUR",
       "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "20260423",
+      "supplier": "TURIMEX, spol. s r.o.",
+      "ico": null,
+      "amount_eur": 19830.87,
+      "date": "2026-12-17",
+      "text": "Komplexná oprava a údržab triedy na I. stupni, množ.: 1 , jedn. cena: 19 830,8700 EUR, spolu: 19 830,87 EUR",
+      "hasContract": false,
       "suspicious": false
     },
     {
@@ -2077,6 +2137,16 @@
       "date": "2026-02-23",
       "text": "stavebné práce  na základe požiadavky Regionálneho úradu verejného zdravotníctva pre účely vydania kolaudačného rozhodnutia pre dielo  \" Základná škola - Záturčie ul. Stodolu č. 5625 - stavebné úpravy a zmena účelu časti stavby výdajne jedál na kuchyňu s jedálňou \", množ.: 1 práca, jedn. cena: 18 77",
       "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "20260417",
+      "supplier": "Webiz s.r.o.",
+      "ico": null,
+      "amount_eur": 18751.9,
+      "date": "2026-12-15",
+      "text": "maľovanie chodieb v pavilone 2. stupňa2x nástrek (penetrácie+b1eleJ farby)                                           1 480 m2                         4,00         23    5920,UU           7281,602x nástrek na sokel (béžovej farby)                                              390,00 m2                ",
+      "hasContract": false,
       "suspicious": false
     },
     {
@@ -2371,12 +2441,12 @@
     },
     {
       "cislo": "20250529",
-      "supplier": "INMEDIA s.r.o. Zvolen",
-      "ico": null,
+      "supplier": "INMEDIA, spol. s r.o.",
+      "ico": "36019208",
       "amount_eur": 17489.99,
       "date": "2025-09-05",
       "text": "Mliečne výrobky, množ.: 1 súbor vecí, jedn. cena: 17 489,9900 EUR, spolu: 17 489,99 EUR",
-      "hasContract": false,
+      "hasContract": true,
       "suspicious": false
     },
     {
@@ -2401,12 +2471,12 @@
     },
     {
       "cislo": "20220131",
-      "supplier": "INMEDIA s.r.o. Zvolen",
-      "ico": null,
+      "supplier": "INMEDIA, spol. s r.o.",
+      "ico": "36019208",
       "amount_eur": 17448.92,
       "date": "2022-03-24",
       "text": "Kuracie prsia, množ.: 1200 kg, jedn. cena: 7,1980 EUR, spolu: 8 637,60 EUR,\rKuracie stehná 220 g, množ.: 1500 kg, jedn. cena: 3,6170 EUR, spolu: 5 425,50 EUR,\rKačacie stehná, množ.: 120 kg, jedn. cena: 10,3510 EUR, spolu: 1 242,12 EUR,\rKuracia polievková zmes, množ.: 200 kg, jedn. cena: 2,1070 EUR, ",
-      "hasContract": false,
+      "hasContract": true,
       "suspicious": false
     },
     {
@@ -2801,12 +2871,12 @@
     },
     {
       "cislo": "20250377",
-      "supplier": "TURIMEX, spol. s r.o., Sučany",
-      "ico": "36370223",
+      "supplier": "TURIMEX, spol. s r.o.",
+      "ico": null,
       "amount_eur": 15806.62,
       "date": "2025-11-04",
       "text": "komplexná oprava a údržba triedy, množ.: 1 , jedn. cena: 15 806,6200 EUR, spolu: 15 806,62 EUR",
-      "hasContract": true,
+      "hasContract": false,
       "suspicious": false
     },
     {
@@ -3228,6 +3298,16 @@
       "text": "Asfaltovanie časti komunikácie Hlboká - predĺženie po odbočku na Nový Martin v zmysle Vašej ponuky 33-2018 v celkovej cene do (vrátane DPH), množ.: 1 , jedn. cena: 14 097,0600 EUR, spolu: 14 097,06 EUR",
       "hasContract": false,
       "suspicious": true
+    },
+    {
+      "cislo": "20260414",
+      "supplier": "OMES spol. s r.o.",
+      "ico": "47505214",
+      "amount_eur": 14088.97,
+      "date": "2026-12-14",
+      "text": "invetár pre škoskú kuchyňu:- mraznička truhlicová 463l- skriňa chladiaca 620l- ručný šľahač- gastronádoby + pokrievky, gastroplechy a gastrositá- kuchynské profi nože- veľkokapacitný mixér ponorný- mixér planetárny - vozík prepravný- vozík servírovací 2x- elek. brúska na nože- fritéza teplovzdušná- ",
+      "hasContract": true,
+      "suspicious": false
     },
     {
       "cislo": "20260343",
@@ -3850,9 +3930,19 @@
       "suspicious": false
     },
     {
+      "cislo": "2026363",
+      "supplier": "BRAMAPO, s.r.o.",
+      "ico": "36776785",
+      "amount_eur": 12000.02,
+      "date": "2026-12-17",
+      "text": "tovar:Koberec Animals (F:8650 Modrá) š. 4,0 m (s obšitím koberca) 7,50 bm 64,50     483,75 EurRohož Leyla 090x150 (sivá) 3,00 ks 33,00    99,00 EurObrusovina š. 140 cm (priehľadná) 50,00 bm 4,00    200,00 EurKusový koberec Salena 140x200 (DY/SALENA8) 1,00 ks 77,00    77,00 Eurzáclony do tried, spodn",
+      "hasContract": true,
+      "suspicious": false
+    },
+    {
       "cislo": "20220026",
-      "supplier": "Servis pre pozemné komunikácie, s.r.o., Martin",
-      "ico": "36404616",
+      "supplier": "Servis pre pozemné komunikácie, s.r.o.",
+      "ico": "NO_ICO_SERVISPREPOZEMN",
       "amount_eur": 12000,
       "date": "2022-01-21",
       "text": "opravy výtlkov na komunikáciách mesta Martin v zimnom období recyklovaným asfaltom, množ.: 1 , jedn. cena: 12 000,0000 EUR, spolu: 12 000,00 EUR",
@@ -4630,6 +4720,16 @@
       "suspicious": true
     },
     {
+      "cislo": "2026365",
+      "supplier": "Jozef Ciesarik",
+      "ico": null,
+      "amount_eur": 11412.31,
+      "date": "2026-12-17",
+      "text": "Oprava a výmena okine  a interiérových dverí podľa CP PON 2026001, množ.: 1 , jedn. cena: 11 412,3100 EUR, spolu: 11 412,31 EUR",
+      "hasContract": false,
+      "suspicious": false
+    },
+    {
       "cislo": "20240002",
       "supplier": "MAVAT, s. r. o.",
       "ico": "50420224",
@@ -4866,6 +4966,16 @@
       "amount_eur": 10896,
       "date": "2023-02-09",
       "text": "Aktualizácia vypracovanej projektovej dokumentácie: ZŠ ul. J. Kronera - zvyšovanie energetickej účinnosti budovy, množ.: 1 súbor, jedn. cena: 10 896,0000 EUR, spolu: 10 896,00 EUR",
+      "hasContract": true,
+      "suspicious": false
+    },
+    {
+      "cislo": "2026504",
+      "supplier": "OMES spol. s r.o.",
+      "ico": "47505214",
+      "amount_eur": 10840.91,
+      "date": "2026-12-10",
+      "text": "Invetár pre kuchyňu materskej školy:- skriňa chladiaca 651l- skriňa mraziaca 651l- termonádoby na prepravu potravín 3x- mixér ponorný strednekapacitný - nože kuchynské profi- otvárač stolový na konzervy- elektrická brúska na nože- hrnce + pokrievky- mixér planetárny - panvice, maslovačky a stierky- ",
       "hasContract": true,
       "suspicious": false
     },
